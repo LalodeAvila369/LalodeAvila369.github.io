@@ -1,0 +1,4 @@
+build/*.aux
+build/*.log
+build/*.out
+__pycache__/

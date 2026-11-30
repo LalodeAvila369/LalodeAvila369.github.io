@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eduardo de Avila Armenta</title>
+<meta name="description" content="AI for medical imaging and healthcare. Ph.D. candidate, building and evaluating models from research to production.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav"><div class="wrap nav-in">
+  <a class="brand" href="#top">E. de Avila-Armenta</a>
+  <nav><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top" class="wrap">
+  <section class="hero">
+    <p class="kicker">AI Research Engineer &middot; Ph.D. candidate</p>
+    <h1>Eduardo de Avila Armenta</h1>
+    <p class="lead">AI for medical imaging and healthcare. Ph.D. candidate, building and evaluating models from research to production.</p>
+    <div class="actions">
+      <a class="btn" href="https://scholar.google.es/citations?user=3j4KFhcAAAAJ&hl=en" rel="noopener">Google Scholar</a>
+      <a class="btn ghost" href="https://github.com/LalodeAvila369" rel="noopener">GitHub</a>
+      <a class="btn ghost" href="https://linkedin.com/in/eduardo-de-avila-armenta-b7366a1ba" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="mailto:eddeav98@gmail.com">Email</a>
+    </div>
+    <div class="actions cvs"></div>
+  </section>
+
+  <section class="band" aria-label="Research interests">
+    <h2>Research interests</h2>
+    <ul class="chips"><li>AI for health and medical image analysis (MRI, mammography, ultrasound)</li><li>Multimodal and generative models for radiology</li><li>Multi-agent systems and AI evaluation</li><li>Deep learning for clinical decision support</li></ul>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="timeline">
+        <article class="job">
+          <div class="job-head">
+            <h3>AI Research Engineer</h3>
+            <span class="dates">Aug 2024 &ndash; Present</span>
+          </div>
+          <p class="org">Freight Technologies (NASDAQ: FRGT) <span class="loc">&middot; Remote</span></p>
+          <ul><li>Design, build, and operate GenAI solutions in production, integrating LLM APIs (OpenAI, Anthropic/Gemini) and open-source models: RAG question answering (chunking, embeddings, hybrid search, cited answers; pgvector, FAISS), structured extraction, prompt engineering, and multi-agent workflows in LangGraph (supervisor and specialist agents, tools, human-in-the-loop steps) with MCP tool servers and model routing.</li><li>Functional and performance testing of models and agents: golden datasets, regression tests, release-gating evals, LLM-as-judge calibrated against human review; quality and drift monitoring, failure analysis that feeds evals and prompts, and cost and latency dashboards; guardrails (PII redaction, tool-output validation, prompt-injection defenses).</li><li>Choose the simplest approach that works (classic ML or heuristics vs. LLMs and agents); built from scratch a graph-based carrier recommendation engine, benchmarked against the previous rule-based engine in offline evaluation and A/B tests.</li><li>Built a production document-OCR and extraction pipeline (OCR engines, cloud document AI, layout models, LLM/VLM extraction; roughly 90%+ accuracy on thousands of documents) and took it to production; the engineering team integrated it with the TMS.</li><li>First author (led the research and experiments) of <a href="https://arxiv.org/abs/2611.15838" rel="noopener">arXiv:2611.15838</a> (2026): a tournament of nine negotiation architectures (rule-based, search, optimization, learned, LLM) in carrier-shipper matching markets, arising from proposals for the company&#x27;s digital transformation and AI adoption. Second author of <a href="https://arxiv.org/abs/2611.19118" rel="noopener">arXiv:2611.19118</a> (2026), a Spanish phone voice-agent comparison, mentoring its first author, a trainee.</li></ul>
+        </article>
+        <article class="job">
+          <div class="job-head">
+            <h3>Ph.D. Student Researcher: Multi-Agent AI &amp; Medical Imaging</h3>
+            <span class="dates">Jan 2025 &ndash; Present</span>
+          </div>
+          <p class="org">Tecnológico de Monterrey <span class="loc">&middot; Nuevo León, Mexico</span></p>
+          <ul><li>Ph.D. thesis: a multi-agent system for Alzheimer&#x27;s prognosis with multimodal inputs, specialist agents with a coordinator, retrieval-based knowledge grounding, and evaluation against baselines. Workloads run on Azure (mainly VMs) with real patient data under ethics approval.</li><li>First author of a new Vision Transformer architecture (DCT patching, spiral tokenization, Gaussian attention bias), designed and implemented in PyTorch (under review), evaluated on MedMNIST tasks with ablations; developed a ConvNeXt-Transformer for mammography report generation with held-out and external test sets (under review, IEEE JBHI).</li><li>Develop AI methods for mammography, MRI, fMRI, and DTI and for Alzheimer&#x27;s diagnosis and prognosis: preprocessing (bias-field and background correction, intensity normalization, denoising, registration, skull stripping), multichannel and multimodal fusion, and segmentation, with DICOM data and metadata; evaluate with held-out and external test sets, per-class metrics, baselines, and failure analysis.</li><li>First author of a subject-centred spherical representation of structural MRI that classifies Alzheimer&#x27;s disease without template registration, compared with affine- and diffeomorphically registered and unregistered volumes on ADNI data (paper in preparation); design custom architectures for complex image processing.</li><li>Advise research teams on medical image analysis methods.</li></ul>
+        </article>
+        <article class="job">
+          <div class="job-head">
+            <h3>Adjunct Professor (Profesor de Cátedra)</h3>
+            <span class="dates">Aug 2026 &ndash; Present</span>
+          </div>
+          <p class="org">Tecnológico de Monterrey <span class="loc">&middot; Nuevo León, Mexico</span></p>
+          <ul><li>Teach Data Engineering (BigQuery, ETL, pgvector) and Statistics for AI.</li></ul>
+        </article>
+        <article class="job">
+          <div class="job-head">
+            <h3>Samsung Innovation Campus Instructor, AI Courses (two editions)</h3>
+            <span class="dates">Nov 2024 &ndash; Apr 2026</span>
+          </div>
+          <p class="org">Universidad de Monterrey (UDEM) <span class="loc">&middot; Remote</span></p>
+          <ul><li>Taught applied AI, machine learning, and deep learning to cohorts of fewer than 30 students (editions 2024-2025 and 2025-2026), with a public RAG example.</li></ul>
+        </article>
+        <article class="job">
+          <div class="job-head">
+            <h3>Research Intern: Ultrasound Image Analysis</h3>
+            <span class="dates">Aug 2023 &ndash; Dec 2024</span>
+          </div>
+          <p class="org">Adamson Lab, Dalhousie University <span class="loc">&middot; Nova Scotia, Canada</span></p>
+          <ul><li>Developed ultrasound bone-surface segmentation (local-phase and rigid-object filtering) and 3D visualization of femoral head surfaces for hip arthroscopy, evaluated with surface-error and Dice/IoU metrics on healthy-volunteer data and in a simulated environment; used DICOM data; two peer-reviewed papers (ARTIIS 2024, Mexican Conference on Pattern Recognition 2024).</li></ul>
+        </article>
+        <article class="job">
+          <div class="job-head">
+            <h3>Research Intern: Radiomics</h3>
+            <span class="dates">Aug 2021 &ndash; Aug 2022</span>
+          </div>
+          <p class="org">Universidad de Monterrey (UDEM) <span class="loc">&middot; Nuevo León, Mexico</span></p>
+          <ul><li>Developed MIFE, an open web platform for standardized radiomics feature extraction from medical images with DICOM support (Procedia Computer Science, Elsevier, 2023).</li></ul>
+        </article>
+        <article class="job">
+          <div class="job-head">
+            <h3>Collaborator</h3>
+            <span class="dates">Jan 2019 &ndash; Sep 2024</span>
+          </div>
+          <p class="org">Biomedical and Informatics Research and Innovation Center (CIIBI) <span class="loc">&middot; Zacatecas, Mexico</span></p>
+          <ul><li>Development of biomedical equipment and ventilation projects; national representative in Huawei Seeds For The Future 2020, leading an IoT-based medical solutions team.</li></ul>
+        </article>
+        <article class="job">
+          <div class="job-head">
+            <h3>Collaborator</h3>
+            <span class="dates">Feb 2018 &ndash; Apr 2024</span>
+          </div>
+          <p class="org">Mexican Automotive Research and Innovation Center (CIIAM) <span class="loc">&middot; Zacatecas, Mexico</span></p>
+          <ul><li>Participation and leadership in national autonomous driving and space technology competitions, including 1st National Place in AutoModelCar 2022.</li></ul>
+        </article></div>
+  </section>
+
+  <section id="publications">
+    <h2>Publications</h2>
+    <div class="filters" role="group" aria-label="Filter publications">
+      <button class="chip on" data-f="all">All</button>
+      <button class="chip" data-f="imaging">Medical imaging</button>
+      <button class="chip" data-f="agents">Agents</button>
+      <button class="chip" data-f="ml">Machine learning</button>
+    </div>
+    <h3 class="year">2026</h3><ul class="pubs"><li data-topics="imaging"><span class="pt"><a href="https://doi.org/10.1117/12.3081037" rel="noopener">Caption-based Alzheimer&#x27;s and mild cognitive impairment diagnosis at baseline using hybrid and transformer-based models</a></span><span class="pa"><strong>E de Avila-Armenta</strong>, S Hussain, JH Toscano-Martínez, et al.</span><span class="pv">SPIE Medical Imaging 2026, Vancouver, Canada</span></li><li data-topics="imaging"><span class="pt"><a href="https://doi.org/10.1117/12.3085045" rel="noopener">Simultaneous dual-view mammogram synthesis using denoising diffusion probabilistic models</a></span><span class="pa">JA Garza-Abdala, GA Fumagal-González, <strong>E de Avila-Armenta</strong>, S Hussain, et al.</span><span class="pv">SPIE Medical Imaging 2026, Vancouver, Canada</span></li><li data-topics="imaging"><span class="pt"><a href="https://doi.org/10.1117/12.3085920" rel="noopener">The largest validation of the Mirai model for 5-year breast cancer risk prediction in Mexican women</a></span><span class="pa">S Hussain, <strong>E de Avila-Armenta</strong>, JA Garza-Abdala, et al.</span><span class="pv">SPIE Medical Imaging 2026, Vancouver, Canada</span></li><li data-topics="imaging"><span class="pt"><a href="https://doi.org/10.3389/fpsyt.2026.1796599" rel="noopener">Cerebellar dysconnectivity in schizophrenia spectrum: task-based functional connectivity analysis and cognitive stratification</a></span><span class="pa">DSM Rosales-Gurmendi, S Hussain, <strong>E de Avila-Armenta</strong>, et al.</span><span class="pv">Frontiers in Psychiatry, 17, 1796599</span></li><li data-topics="imaging"><span class="pt"><a href="https://doi.org/10.36227/techrxiv.174961777.73581678/v1" rel="noopener">A ConvNeXt-Transformer Approach for Automated Conclusion Generation from Mammography</a></span><span class="pa"><strong>E de Avila-Armenta</strong>, B Bosques-Palomo, GA Fumagal-González, et al.</span><span class="pv">Under review, IEEE Journal of Biomedical and Health Informatics (preprint)</span></li><li data-topics="agents ml"><span class="pt"><a href="https://arxiv.org/abs/2611.15838" rel="noopener">Before AI Agents Negotiate for Us: A Competitive Tournament of Rule-Based, Search, Optimization, Learned, and Language-Model Negotiators Under Scarcity</a></span><span class="pa"><strong>E de Avila-Armenta</strong>, et al.</span><span class="pv">arXiv preprint</span></li><li data-topics="agents"><span class="pt"><a href="https://arxiv.org/abs/2611.19118" rel="noopener">Latency, Speech Recognition and Turn-Taking in Voice Agents for Spanish Phone Negotiation: An Externally Measured Comparison of Pipecat, LiveKit and GPT-Live</a></span><span class="pa">J Popoca Moran, <strong>E de Avila-Armenta</strong>, et al.</span><span class="pv">arXiv preprint</span></li></ul><h3 class="year">2025</h3><ul class="pubs"><li data-topics="imaging"><span class="pt"><a href="https://doi.org/10.48550/arXiv.2511.22759" rel="noopener">MammoRGB: Dual-View Mammogram Synthesis Using Denoising Diffusion Probabilistic Models</a></span><span class="pa">JA Garza-Abdala, GA Fumagal-González, <strong>E de Avila-Armenta</strong>, et al.</span><span class="pv">arXiv cs.CV / cs.AI</span></li><li data-topics="imaging"><span class="pt"><a href="https://doi.org/10.48550/arXiv.2512.16841" rel="noopener">Radiology Report Generation with Layer-Wise Anatomical Attention</a></span><span class="pa">ED Muñiz-De-León, <strong>E de Avila-Armenta</strong>, A Martínez-Torteya, et al.</span><span class="pv">arXiv cs.CV</span></li></ul><h3 class="year">2024</h3><ul class="pubs"><li data-topics="imaging"><span class="pt"><a href="https://doi.org/10.1007/978-3-031-83435-6_20" rel="noopener">Femoral Head Surface Segmentation Using Ultrasound Images: A Local Phase and Rigid Filtering Approach</a></span><span class="pa"><strong>E de Avila-Armenta</strong>, JM Celaya-Padilla, RBA Adamson, et al.</span><span class="pv">ARTIIS 2024, CCIS vol. 2348, Springer</span></li><li data-topics="imaging"><span class="pt"><a href="https://doi.org/10.1007/978-3-031-62836-8_25" rel="noopener">Ultrasound Bone Surface Segmentation for Hip Joint Arthroscopy: Evaluating Local Phase-Based and Rigid Object Filtering in a Simulated Environment</a></span><span class="pa"><strong>E de Avila-Armenta</strong>, JM Celaya-Padilla, RBA Adamson, et al.</span><span class="pv">Mexican Conference on Pattern Recognition 2024, Springer</span></li><li data-topics="imaging"><span class="pt"><a href="https://doi.org/10.1007/978-3-031-88064-3_2" rel="noopener">Breast Tumor Classification Using Mammography Image Descriptors: A Machine Learning Hard Voting Ensemble Approach</a></span><span class="pa"><strong>E de Avila-Armenta</strong>, GE Gutierrez-Banuelos, JM Celaya-Padilla, et al.</span><span class="pv">IFMBE Latin American Conference on Digital Health 2024, Springer</span></li><li data-topics="imaging"><span class="pt"><a href="https://doi.org/10.1007/978-3-031-83435-6_18" rel="noopener">MRI-Based Brain Tumor Classification: A Texture Analysis and Machine Learning Approach</a></span><span class="pa">JM Mercado-Blanco, MA Soto-Murillo, JI Galván-Tejada, <strong>E de Avila-Armenta</strong>, et al.</span><span class="pv">ARTIIS 2024, CCIS vol. 2348, Springer</span></li><li data-topics="imaging"><span class="pt"><a href="https://doi.org/10.1007/978-3-031-89514-2_25" rel="noopener">Basal Cell Carcinoma and Squamous Cell Carcinoma Classification Using MobileNet Architecture</a></span><span class="pa">JI Ríos-Ríos, A Martínez-Torteya, <strong>E de Avila-Armenta</strong>, et al.</span><span class="pv">Latin American Conference on Biomedical Engineering 2024, Springer</span></li><li data-topics="ml"><span class="pt"><a href="https://doi.org/10.1007/978-3-031-89514-2_23" rel="noopener">Early Diagnosis of Parkinson&#x27;s Disease Through Machine Learning and Voice Signals</a></span><span class="pa">YO Varela-Arellano, MA Soto-Murillo, <strong>E de Avila-Armenta</strong>, et al.</span><span class="pv">Latin American Conference on Biomedical Engineering 2024, Springer</span></li><li data-topics="ml"><span class="pt">Analysis of the Correct Execution of Free Squats for Injury Prevention: A Genetic Algorithm Approach</span><span class="pa">S Guzmán-Alfaro, JI Ríos-Ríos, <strong>E de Avila-Armenta</strong>, et al.</span><span class="pv">ARTIIS 2024, CCIS vol. 2348, Springer</span></li></ul><h3 class="year">2023</h3><ul class="pubs"><li data-topics="imaging"><span class="pt"><a href="https://doi.org/10.1016/j.procs.2023.09.017" rel="noopener">MIFE: An Easy-to-Use Web-Based Tool for Standardized Radiomics Features Extraction in Medical Images</a></span><span class="pa"><strong>E de Avila-Armenta</strong>, JM Celaya-Padilla, JI Galván-Tejada, et al.</span><span class="pv">Procedia Computer Science (Elsevier), 2023</span></li></ul>
+    <p class="muted">The full, up-to-date list is on <a href="https://scholar.google.es/citations?user=3j4KFhcAAAAJ&hl=en" rel="noopener">Google Scholar</a>.</p>
+  </section>
+
+  <section id="projects">
+    <h2>Selected work</h2>
+    <div class="cards"><article class="card"><h3><a href="https://doi.org/10.1016/j.procs.2023.09.017" rel="noopener">MIFE</a></h3><p>Open web platform for standardized radiomics feature extraction from medical images, with DICOM support.</p></article><article class="card"><h3>Multi-agent Alzheimer&#x27;s prognosis</h3><p>Ph.D. thesis: specialist agents with a coordinator, multimodal inputs, and retrieval-based grounding.</p></article><article class="card"><h3><a href="https://arxiv.org/abs/2611.15838" rel="noopener">Negotiation architectures tournament</a></h3><p>Nine negotiation architectures compared in carrier-shipper matching markets (first author).</p></article></div>
+    <h3 class="sub">Recent repositories</h3>
+    <div id="repos" class="cards" data-user="LalodeAvila369"><p class="muted">Loading from GitHub&hellip;</p></div>
+  </section>
+
+  <section id="education" class="two">
+    <div><h2>Education</h2><ul class="plain"><li><strong>Ph.D. in Computer Science</strong><br><span class="org">Tecnológico de Monterrey</span><span class="dates">Jan 2025 &ndash; Present</span></li><li><strong>M.Sc. in Information Processing Sciences</strong><br><span class="org">Universidad Autónoma de Zacatecas</span><span class="dates">Aug 2022 &ndash; Sep 2024</span></li><li><strong>B.Eng. in Electronics, Biomedical Specialization</strong><br><span class="org">Universidad Autónoma de Zacatecas</span><span class="dates">Aug 2017 &ndash; Dec 2021</span></li></ul></div>
+    <div><h2>Courses</h2><ul class="plain small"><li>AI Agents and Agentic AI Architecture in Python <span class="org">Vanderbilt University (Coursera) &middot; Nov 2025</span></li><li>AI for Healthcare Systems <span class="org">University of Colorado &middot; May 2026</span></li><li>Visualizing the Living Body: Diagnostic Imaging <span class="org">Yale University (Coursera) &middot; Nov 2025</span></li><li>Computer Vision Specialization <span class="org">University of Colorado Boulder (Coursera) &middot; Nov 2025</span></li><li><a href="https://coursera.org/verify/JPM0Y7R4YNZX" rel="noopener">Generative AI and LLMs: Architecture and Data Preparation</a> <span class="org">IBM (Coursera) &middot; Apr 2025</span></li><li><a href="https://coursera.org/verify/specialization/9CNPSL7ZQPLFU" rel="noopener">Neuroscience and Neuroimaging Specialization</a> <span class="org">Johns Hopkins University (Coursera) &middot; Feb 2024</span></li><li><a href="https://coursera.org/verify/9Q2VM5ZXDU3Q" rel="noopener">Image and Video Processing: From Mars to Hollywood with a Stop at the Hospital</a> <span class="org">Duke University (Coursera) &middot; Sep 2020</span></li></ul></div>
+  </section>
+
+  <section id="awards">
+    <h2>Awards</h2>
+    <ul class="plain"><li><strong>2022 State Youth Award in Science and Technology</strong> <span class="org">Government of Zacatecas</span><br><span class="note">Highest youth recognition of the state, for a sustained research trajectory with emphasis on AI in healthcare.</span></li><li><strong>Best Thesis in the Engineering Area (award and medal)</strong> <span class="org">Universidad Autónoma de Zacatecas</span><br><span class="note">2nd Institutional Thesis Competition. Thesis: web tool for standardized radiomic feature extraction (MIFE).</span></li><li><strong>2024 Municipal Youth Award</strong> <span class="org">City Council of Guadalupe, Zacatecas</span><br><span class="note">Academic excellence and social commitment through medical technology projects and youth science training.</span></li><li><strong>1st National Place, AutoModelCar</strong> <span class="org">Mexican Robotics Tournament 2022</span></li><li><strong>2nd National Place, ActInSpace 2022</strong> <span class="org">International aerospace innovation competition</span><br><span class="note">Astronaut medical monitoring systems.</span></li><li><strong>National Representative, Huawei Seeds For The Future 2020</strong> <span class="org">Huawei</span><br><span class="note">Leader of the national team developing IoT-based medical solutions.</span></li></ul>
+  </section>
+
+  <section id="contact" class="band">
+    <h2>Contact</h2>
+    <p>Open to research and engineering roles in medical imaging and healthcare AI, including remote positions. <a href="mailto:eddeav98@gmail.com">eddeav98@gmail.com</a></p>
+  </section>
+</main>
+
+<footer class="wrap foot"><span>&copy; <span id="yr"></span> Eduardo de Avila Armenta</span><span class="muted">Built from <code>data/cv.json</code></span></footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+name: Weekly refresh
+
+on:
+  schedule:
+    - cron: "17 13 * * 1"   # Mondays, 13:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch repos, arXiv titles and new publications
+        run: python scripts/update.py
+        env:
+          CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+      - name: Open a pull request with what changed
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: auto/weekly-refresh
+          commit-message: "chore: weekly data refresh"
+          title: "Weekly refresh: review new publications and repos"
+          body: |
+            Automatic refresh. Nothing here changes your CV until you merge.
+            Check `data/pending_publications.json`: copy only the works that are really yours
+            into `data/cv.json`, then delete them from the pending file.
+          add-paths: |
+            data/repos.json
+            data/arxiv_titles.json
+            data/pending_publications.json

@@ -1,0 +1,100 @@
+\documentclass[letterpaper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.4in}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\titleformat{\section}{\vspace{-4pt}\scshape\raggedright\large\bfseries}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+\pdfgentounicode=1
+\newcommand{\resumeItem}[1]{\item\small{{#1 \vspace{-2pt}}}}
+\newcommand{\resumeSubheading}[4]{\vspace{-2pt}\item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-1pt}}
+
+\begin{document}
+\begin{center}
+    {\Huge \scshape Eduardo de~Avila Armenta} \\ \vspace{3pt}
+    {\large \textbf{Imaging AI Scientist \,|\, Medical Image Analysis \,|\, AI Evaluation}} \\ \vspace{3pt}
+    \small
+    \href{mailto:eddeav98@gmail.com}{\underline{eddeav98@gmail.com}} ~|~
+    \href{https://linkedin.com/in/eduardo-de-avila-armenta-b7366a1ba}{\underline{LinkedIn}} ~|~
+    \href{https://github.com/LalodeAvila369}{\underline{GitHub}} ~|~
+    \href{https://scholar.google.es/citations?user=3j4KFhcAAAAJ&hl=en}{\underline{Google Scholar}} ~|~
+    Mexico (remote)
+    \vspace{-8pt}
+\end{center}
+\section{Summary}
+\small
+Ph.D. candidate whose main research line is AI for medical imaging, with imaging projects since undergraduate studies: preprocessing (bias-field and background correction, normalization, denoising, registration), multichannel and multimodal fusion (MRI, fMRI, DTI), segmentation, diagnosis and prognosis, quantitative radiomics, DICOM and image metadata, and custom architecture design. Builds and reviews AI evaluations as daily work: reference answers, golden sets, failure analysis, and LLM-as-judge calibrated against human review. Python-first; works independently and writes clearly in English (C1).
+\vspace{-6pt}
+\section{Experience}
+\resumeSubHeadingListStart
+  \resumeSubheading{Tecnológico de Monterrey}{Jan 2025 -- Present}{Ph.D. Student Researcher: Multi-Agent AI \& Medical Imaging}{Nuevo León, Mexico}
+  \resumeItemListStart
+    \resumeItem{Ph.D. thesis: a multi-agent system for Alzheimer's prognosis with multimodal inputs, specialist agents with a coordinator, retrieval-based knowledge grounding, and evaluation against baselines. Workloads run on Azure (mainly VMs) with real patient data under ethics approval.}
+    \resumeItem{First author of a new Vision Transformer architecture (DCT patching, spiral tokenization, Gaussian attention bias), designed and implemented in PyTorch (under review), evaluated on MedMNIST tasks with ablations; developed a ConvNeXt-Transformer for mammography report generation with held-out and external test sets (under review, IEEE JBHI).}
+    \resumeItem{Develop AI methods for mammography, MRI, fMRI, and DTI and for Alzheimer's diagnosis and prognosis: preprocessing (bias-field and background correction, intensity normalization, denoising, registration, skull stripping), multichannel and multimodal fusion, and segmentation, with DICOM data and metadata; evaluate with held-out and external test sets, per-class metrics, baselines, and failure analysis.}
+    \resumeItem{First author of a subject-centred spherical representation of structural MRI that classifies Alzheimer's disease without template registration, compared with affine- and diffeomorphically registered and unregistered volumes on ADNI data (paper in preparation); design custom architectures for complex image processing.}
+  \resumeItemListEnd
+  \resumeSubheading{Freight Technologies (NASDAQ: FRGT)}{Aug 2024 -- Present}{AI Research Engineer}{Remote}
+  \resumeItemListStart
+    \resumeItem{Functional and performance testing of models and agents: golden datasets, regression tests, release-gating evals, LLM-as-judge calibrated against human review; quality and drift monitoring, failure analysis that feeds evals and prompts, and cost and latency dashboards; guardrails (PII redaction, tool-output validation, prompt-injection defenses).}
+    \resumeItem{Built a production OCR and extraction pipeline for noisy scanned and phone-photographed documents (roughly 90\%+ accuracy on thousands of documents) and a graph-based recommendation engine benchmarked in offline evaluation and A/B tests.}
+  \resumeItemListEnd
+  \resumeSubheading{Adamson Lab, Dalhousie University}{Aug 2023 -- Dec 2024}{Research Intern: Ultrasound Image Analysis}{Nova Scotia, Canada}
+  \resumeItemListStart
+    \resumeItem{Developed ultrasound bone-surface segmentation (local-phase and rigid-object filtering) and 3D visualization of femoral head surfaces for hip arthroscopy, evaluated with surface-error and Dice/IoU metrics on healthy-volunteer data and in a simulated environment; used DICOM data; two peer-reviewed papers (ARTIIS 2024, Mexican Conference on Pattern Recognition 2024).}
+  \resumeItemListEnd
+  \resumeSubheading{Universidad de Monterrey (UDEM)}{Aug 2021 -- Aug 2022}{Research Intern: Radiomics}{Nuevo León, Mexico}
+  \resumeItemListStart
+    \resumeItem{Developed MIFE, an open web platform for standardized radiomics feature extraction from medical images with DICOM support (Procedia Computer Science, Elsevier, 2023).}
+  \resumeItemListEnd
+  \resumeSubheading{Tecnológico de Monterrey}{Aug 2026 -- Present}{Adjunct Professor (Profesor de Cátedra)}{Nuevo León, Mexico}
+  \resumeItemListStart
+    \resumeItem{Teach Data Engineering (BigQuery, ETL, pgvector) and Statistics for AI.}
+  \resumeItemListEnd
+\resumeSubHeadingListEnd
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading{Tecnológico de Monterrey}{Jan 2025 -- Present}{Ph.D. in Computer Science}{Nuevo León, Mexico}
+  \resumeSubheading{Universidad Autónoma de Zacatecas}{Aug 2022 -- Sep 2024}{M.Sc. in Information Processing Sciences}{Zacatecas, Mexico}
+  \resumeSubheading{Universidad Autónoma de Zacatecas}{Aug 2017 -- Dec 2021}{B.Eng. in Electronics, Biomedical Specialization}{Zacatecas, Mexico}
+\resumeSubHeadingListEnd
+\section{Technical Skills}
+\resumeSubHeadingListStart
+  \resumeItem{\textbf{Image analysis:} Python (OpenCV, SimpleITK), Fiji/ImageJ, flat-field correction, rolling-ball and top-hat background subtraction, bias-field correction, normalization, denoising, registration, skull stripping, multichannel and multimodal fusion (MRI, fMRI, DTI), segmentation, radiomics, DICOM and image metadata, MedMNIST}
+  \resumeItem{\textbf{Deep learning:} PyTorch, TensorFlow, Keras, Scikit-learn, Hugging Face; Vision Transformers, ConvNeXt, diffusion models (as co-author); NLP; OCR and document AI}
+  \resumeItem{\textbf{Evaluation \& safety:} golden sets, regression and release-gating evals, LLM-as-judge, reference answers, grading rubrics, agent evaluation, failure analysis, guardrails, prompt-injection defenses, PII redaction, drift monitoring}
+  \resumeItem{\textbf{Agents \& LLMs:} multi-step and multi-agent orchestration, model routing, tool/function calling, MCP, LangGraph, LangChain, LlamaIndex; OpenAI, Anthropic/Gemini, open-source models; RAG (embeddings, pgvector, FAISS, hybrid search, citations); prompt engineering; fine-tuning (LoRA/QLoRA, vision-language models); GitHub Copilot, Claude Code}
+  \resumeItem{\textbf{Cloud:} GCP (primary), Azure (VMs, Blob Storage, containers), Docker, FastAPI}
+  \resumeItem{\textbf{Languages (spoken):} Spanish (native), English (C1), German (A1)}
+\resumeSubHeadingListEnd
+\end{document}

@@ -1,0 +1,96 @@
+\documentclass[letterpaper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.4in}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\titleformat{\section}{\vspace{-4pt}\scshape\raggedright\large\bfseries}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+\pdfgentounicode=1
+\newcommand{\resumeItem}[1]{\item\small{{#1 \vspace{-2pt}}}}
+\newcommand{\resumeSubheading}[4]{\vspace{-2pt}\item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-1pt}}
+
+\begin{document}
+\begin{center}
+    {\Huge \scshape Eduardo de~Avila Armenta} \\ \vspace{3pt}
+    {\large \textbf{AI Engineer \,|\, GenAI \& LLM Agents \,|\, RAG \,|\, Machine Learning \& Deep Learning}} \\ \vspace{3pt}
+    \small
+    \href{mailto:eddeav98@gmail.com}{\underline{eddeav98@gmail.com}} ~|~
+    \href{https://linkedin.com/in/eduardo-de-avila-armenta-b7366a1ba}{\underline{LinkedIn}} ~|~
+    \href{https://github.com/LalodeAvila369}{\underline{GitHub}} ~|~
+    \href{https://scholar.google.es/citations?user=3j4KFhcAAAAJ&hl=en}{\underline{Google Scholar}} ~|~
+    Nuevo León, Mexico
+    \vspace{-8pt}
+\end{center}
+\section{Summary}
+\small
+AI engineer (Ph.D. candidate) with 2+ years taking GenAI, agents, and document-AI solutions to production, plus 6+ years of Python. Builds RAG, LLM-API integrations, multi-agent workflows (LangGraph, MCP), and deep learning models in PyTorch; tests them with golden-set and LLM-as-judge evaluation and keeps them stable in production. Daily user of AI-assisted development (GitHub Copilot, Claude Code). Healthcare AI researcher; English (C1).
+\vspace{-6pt}
+\section{Experience}
+\resumeSubHeadingListStart
+  \resumeSubheading{Freight Technologies (NASDAQ: FRGT)}{Aug 2024 -- Present}{AI Research Engineer}{Remote}
+  \resumeItemListStart
+    \resumeItem{Design, build, and operate GenAI solutions in production, integrating LLM APIs (OpenAI, Anthropic/Gemini) and open-source models: RAG question answering (chunking, embeddings, hybrid search, cited answers; pgvector, FAISS), structured extraction, prompt engineering, and multi-agent workflows in LangGraph (supervisor and specialist agents, tools, human-in-the-loop steps) with MCP tool servers and model routing.}
+    \resumeItem{Functional and performance testing of models and agents: golden datasets, regression tests, release-gating evals, LLM-as-judge calibrated against human review; quality and drift monitoring, failure analysis that feeds evals and prompts, and cost and latency dashboards; guardrails (PII redaction, tool-output validation, prompt-injection defenses).}
+    \resumeItem{Choose the simplest approach that works (classic ML or heuristics vs. LLMs and agents); built from scratch a graph-based carrier recommendation engine, benchmarked against the previous rule-based engine in offline evaluation and A/B tests.}
+    \resumeItem{Built a production document-OCR and extraction pipeline (OCR engines, cloud document AI, layout models, LLM/VLM extraction; roughly 90\%+ accuracy on thousands of documents) and took it to production; the engineering team integrated it with the TMS.}
+    \resumeItem{First author (led the research and experiments) of \href{https://arxiv.org/abs/2611.15838}{\underline{arXiv:2611.15838}} (2026): a tournament of nine negotiation architectures (rule-based, search, optimization, learned, LLM) in carrier-shipper matching markets, arising from proposals for the company's digital transformation and AI adoption. Second author of \href{https://arxiv.org/abs/2611.19118}{\underline{arXiv:2611.19118}} (2026), a Spanish phone voice-agent comparison, mentoring its first author, a trainee.}
+  \resumeItemListEnd
+  \resumeSubheading{Tecnológico de Monterrey}{Jan 2025 -- Present}{Ph.D. Student Researcher: Multi-Agent AI \& Medical Imaging}{Nuevo León, Mexico}
+  \resumeItemListStart
+    \resumeItem{Ph.D. thesis: a multi-agent system for Alzheimer's prognosis with multimodal inputs, specialist agents with a coordinator, retrieval-based knowledge grounding, and evaluation against baselines. Workloads run on Azure (mainly VMs) with real patient data under ethics approval.}
+    \resumeItem{First author of a new Vision Transformer architecture (DCT patching, spiral tokenization, Gaussian attention bias), designed and implemented in PyTorch (under review), evaluated on MedMNIST tasks with ablations; developed a ConvNeXt-Transformer for mammography report generation with held-out and external test sets (under review, IEEE JBHI).}
+  \resumeItemListEnd
+  \resumeSubheading{Tecnológico de Monterrey \& UDEM}{Nov 2024 -- Present}{Adjunct Professor (Profesor de Cátedra), Tec de Monterrey; Samsung Innovation Campus Instructor, UDEM}{Nuevo León, Mexico}
+  \resumeItemListStart
+    \resumeItem{Teach Data Engineering (BigQuery, ETL, pgvector) and Statistics for AI since Aug 2026; taught applied AI, ML, and deep learning to cohorts of fewer than 30 students (2024-2026), with a public RAG example.}
+  \resumeItemListEnd
+\resumeSubHeadingListEnd
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading{Tecnológico de Monterrey}{Jan 2025 -- Present}{Ph.D. in Computer Science}{Nuevo León, Mexico}
+  \resumeSubheading{Universidad Autónoma de Zacatecas}{Aug 2022 -- Sep 2024}{M.Sc. in Information Processing Sciences}{Zacatecas, Mexico}
+  \resumeSubheading{Universidad Autónoma de Zacatecas}{Aug 2017 -- Dec 2021}{B.Eng. in Electronics, Biomedical Specialization}{Zacatecas, Mexico}
+\resumeSubHeadingListEnd
+\section{Courses \& Certificates}
+\small
+AI Agents and Agentic AI Architecture in Python (Vanderbilt University, Nov 2025); AI for Healthcare Systems (University of Colorado, May 2026)
+\vspace{-6pt}
+\section{Technical Skills}
+\resumeSubHeadingListStart
+  \resumeItem{\textbf{Agents \& LLMs:} multi-step and multi-agent orchestration, model routing, tool/function calling, MCP, LangGraph, LangChain, LlamaIndex; OpenAI, Anthropic/Gemini, open-source models; RAG (embeddings, pgvector, FAISS, hybrid search, citations); prompt engineering; fine-tuning (LoRA/QLoRA, vision-language models); GitHub Copilot, Claude Code}
+  \resumeItem{\textbf{Backend \& cloud:} Python (6+ years), FastAPI, REST APIs, SQL (BigQuery), Docker, Git, GCP (primary), Azure (VMs, Blob, containers), MLflow}
+  \resumeItem{\textbf{Evaluation \& safety:} golden sets, regression and release-gating evals, LLM-as-judge, reference answers, grading rubrics, agent evaluation, failure analysis, guardrails, prompt-injection defenses, PII redaction, drift monitoring}
+  \resumeItem{\textbf{Deep learning:} PyTorch, TensorFlow, Keras, Scikit-learn, Hugging Face; Vision Transformers, ConvNeXt, diffusion models (as co-author); NLP; OCR and document AI}
+  \resumeItem{\textbf{Languages (spoken):} Spanish (native), English (C1), German (A1)}
+\resumeSubHeadingListEnd
+\end{document}

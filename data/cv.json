@@ -1,0 +1,680 @@
+{
+  "profile": {
+    "name": "Eduardo de Avila Armenta",
+    "name_latex": "Eduardo de~Avila Armenta",
+    "short_name": "E. de Avila-Armenta",
+    "title": "AI Research Engineer",
+    "tagline": "AI for medical imaging and healthcare. Ph.D. candidate, building and evaluating models from research to production.",
+    "location": "Nuevo León, Mexico",
+    "email": "eddeav98@gmail.com",
+    "links": {
+      "linkedin": "https://linkedin.com/in/eduardo-de-avila-armenta-b7366a1ba",
+      "github": "https://github.com/LalodeAvila369",
+      "scholar": "https://scholar.google.es/citations?user=3j4KFhcAAAAJ&hl=en"
+    },
+    "github_user": "LalodeAvila369",
+    "languages": "Spanish (native), English (C1), German (A1)",
+    "research_interests": [
+      "AI for health and medical image analysis (MRI, mammography, ultrasound)",
+      "Multimodal and generative models for radiology",
+      "Multi-agent systems and AI evaluation",
+      "Deep learning for clinical decision support"
+    ]
+  },
+  "profiles": {
+    "imaging": {
+      "label": "Medical imaging",
+      "headline": "Imaging AI Scientist | Medical Image Analysis | AI Evaluation",
+      "location_line": "Mexico (remote)",
+      "summary": "Ph.D. candidate whose main research line is AI for medical imaging, with imaging projects since undergraduate studies: preprocessing (bias-field and background correction, normalization, denoising, registration), multichannel and multimodal fusion (MRI, fMRI, DTI), segmentation, diagnosis and prognosis, quantitative radiomics, DICOM and image metadata, and custom architecture design. Builds and reviews AI evaluations as daily work: reference answers, golden sets, failure analysis, and LLM-as-judge calibrated against human review. Python-first; works independently and writes clearly in English (C1).",
+      "bullet_tags": [
+        "imaging",
+        "eval",
+        "ml",
+        "dl",
+        "research"
+      ],
+      "max_bullets": {
+        "phd": 4,
+        "freight": 2,
+        "adamson": 1,
+        "mife": 1,
+        "adjunct": 1,
+        "samsung": 0,
+        "ciibi": 0,
+        "ciiam": 0
+      },
+      "skill_groups": [
+        "imaging",
+        "dl",
+        "eval",
+        "agents",
+        "cloud"
+      ],
+      "show_courses": false
+    },
+    "genai": {
+      "label": "GenAI / LLM engineering",
+      "headline": "AI Engineer | GenAI & LLM Agents | RAG | Machine Learning & Deep Learning",
+      "location_line": "Nuevo León, Mexico",
+      "summary": "AI engineer (Ph.D. candidate) with 2+ years taking GenAI, agents, and document-AI solutions to production, plus 6+ years of Python. Builds RAG, LLM-API integrations, multi-agent workflows (LangGraph, MCP), and deep learning models in PyTorch; tests them with golden-set and LLM-as-judge evaluation and keeps them stable in production. Daily user of AI-assisted development (GitHub Copilot, Claude Code). Healthcare AI researcher; English (C1).",
+      "bullet_tags": [
+        "genai",
+        "agents",
+        "eval",
+        "ocr",
+        "ml",
+        "research"
+      ],
+      "max_bullets": {
+        "phd": 2,
+        "freight": 6,
+        "adamson": 0,
+        "mife": 0,
+        "adjunct": 0,
+        "samsung": 0,
+        "ciibi": 0,
+        "ciiam": 0
+      },
+      "skill_groups": [
+        "agents",
+        "backend",
+        "eval",
+        "dl"
+      ],
+      "show_courses": true,
+      "order": [
+        "freight",
+        "phd",
+        "teaching"
+      ]
+    },
+    "datasci": {
+      "label": "Data science",
+      "headline": "Data Scientist | Machine Learning & Optimization | Healthcare & Life Sciences AI | Python",
+      "location_line": "Nuevo León, Mexico",
+      "summary": "Data scientist and AI engineer (Ph.D. candidate in Computer Science) with 2+ years delivering ML, document-AI, and GenAI solutions end to end in industry (problem framing, data, modeling, validation, deployment, monitoring) and 6+ years of Python. Applies machine learning, deep learning (PyTorch), optimization, Bayesian methods, and anomaly detection and monitoring to complex, unstructured data; research focus on medical imaging and healthcare AI. Works with collaborators and business users, writes clearly, and communicates in English (C1) and Spanish (native).",
+      "bullet_tags": [
+        "ml",
+        "ocr",
+        "eval",
+        "research",
+        "genai"
+      ],
+      "max_bullets": {
+        "phd": 2,
+        "freight": 5,
+        "adamson": 0,
+        "mife": 0,
+        "adjunct": 0,
+        "samsung": 0,
+        "ciibi": 0,
+        "ciiam": 0
+      },
+      "skill_groups": [
+        "ml",
+        "agents",
+        "eval",
+        "backend"
+      ],
+      "show_courses": true,
+      "order": [
+        "freight",
+        "phd",
+        "teaching"
+      ]
+    }
+  },
+  "experience": [
+    {
+      "id": "freight",
+      "org": "Freight Technologies (NASDAQ: FRGT)",
+      "role": "AI Research Engineer",
+      "location": "Remote",
+      "start": "2024-08",
+      "end": null,
+      "bullets": [
+        {
+          "text": "Design, build, and operate GenAI solutions in production, integrating LLM APIs (OpenAI, Anthropic/Gemini) and open-source models: RAG question answering (chunking, embeddings, hybrid search, cited answers; pgvector, FAISS), structured extraction, prompt engineering, and multi-agent workflows in LangGraph (supervisor and specialist agents, tools, human-in-the-loop steps) with MCP tool servers and model routing.",
+          "tags": [
+            "genai",
+            "agents"
+          ]
+        },
+        {
+          "text": "Functional and performance testing of models and agents: golden datasets, regression tests, release-gating evals, LLM-as-judge calibrated against human review; quality and drift monitoring, failure analysis that feeds evals and prompts, and cost and latency dashboards; guardrails (PII redaction, tool-output validation, prompt-injection defenses).",
+          "tags": [
+            "eval",
+            "ml",
+            "genai"
+          ]
+        },
+        {
+          "text": "Choose the simplest approach that works (classic ML or heuristics vs. LLMs and agents); built from scratch a graph-based carrier recommendation engine, benchmarked against the previous rule-based engine in offline evaluation and A/B tests.",
+          "tags": [
+            "ml"
+          ]
+        },
+        {
+          "text": "Built a production document-OCR and extraction pipeline (OCR engines, cloud document AI, layout models, LLM/VLM extraction; roughly 90%+ accuracy on thousands of documents) and took it to production; the engineering team integrated it with the TMS.",
+          "tags": [
+            "ocr",
+            "ml",
+            "genai"
+          ]
+        },
+        {
+          "text": "First author (led the research and experiments) of [arXiv:2611.15838](https://arxiv.org/abs/2611.15838) (2026): a tournament of nine negotiation architectures (rule-based, search, optimization, learned, LLM) in carrier-shipper matching markets, arising from proposals for the company's digital transformation and AI adoption. Second author of [arXiv:2611.19118](https://arxiv.org/abs/2611.19118) (2026), a Spanish phone voice-agent comparison, mentoring its first author, a trainee.",
+          "tags": [
+            "research",
+            "genai",
+            "ml"
+          ]
+        },
+        {
+          "text": "Own AI evaluation for production systems: golden datasets, reference answers, grading rubrics, regression tests, human review, and LLM-as-judge calibrated against human review; analyze where and why models fail and revise prompts, data, and evals from the evidence.",
+          "tags": [
+            "eval"
+          ],
+          "profile_only": [
+            "imaging"
+          ]
+        },
+        {
+          "text": "Built a production OCR and extraction pipeline for noisy scanned and phone-photographed documents (roughly 90%+ accuracy on thousands of documents) and a graph-based recommendation engine benchmarked in offline evaluation and A/B tests.",
+          "tags": [
+            "ocr",
+            "imaging"
+          ],
+          "profile_only": [
+            "imaging"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phd",
+      "org": "Tecnológico de Monterrey",
+      "role": "Ph.D. Student Researcher: Multi-Agent AI & Medical Imaging",
+      "location": "Nuevo León, Mexico",
+      "start": "2025-01",
+      "end": null,
+      "bullets": [
+        {
+          "text": "Ph.D. thesis: a multi-agent system for Alzheimer's prognosis with multimodal inputs, specialist agents with a coordinator, retrieval-based knowledge grounding, and evaluation against baselines. Workloads run on Azure (mainly VMs) with real patient data under ethics approval.",
+          "tags": [
+            "research",
+            "imaging",
+            "agents"
+          ]
+        },
+        {
+          "text": "First author of a new Vision Transformer architecture (DCT patching, spiral tokenization, Gaussian attention bias), designed and implemented in PyTorch (under review), evaluated on MedMNIST tasks with ablations; developed a ConvNeXt-Transformer for mammography report generation with held-out and external test sets (under review, IEEE JBHI).",
+          "tags": [
+            "dl",
+            "imaging",
+            "research"
+          ]
+        },
+        {
+          "text": "Develop AI methods for mammography, MRI, fMRI, and DTI and for Alzheimer's diagnosis and prognosis: preprocessing (bias-field and background correction, intensity normalization, denoising, registration, skull stripping), multichannel and multimodal fusion, and segmentation, with DICOM data and metadata; evaluate with held-out and external test sets, per-class metrics, baselines, and failure analysis.",
+          "tags": [
+            "imaging"
+          ],
+          "profile_only": [
+            "imaging"
+          ]
+        },
+        {
+          "text": "First author of a subject-centred spherical representation of structural MRI that classifies Alzheimer's disease without template registration, compared with affine- and diffeomorphically registered and unregistered volumes on ADNI data (paper in preparation); design custom architectures for complex image processing.",
+          "tags": [
+            "imaging"
+          ],
+          "profile_only": [
+            "imaging"
+          ]
+        },
+        {
+          "text": "Advise research teams on medical image analysis methods.",
+          "tags": [
+            "imaging"
+          ],
+          "profile_only": [
+            "imaging"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adjunct",
+      "org": "Tecnológico de Monterrey",
+      "role": "Adjunct Professor (Profesor de Cátedra)",
+      "location": "Nuevo León, Mexico",
+      "start": "2026-08",
+      "end": null,
+      "bullets": [
+        {
+          "text": "Teach Data Engineering (BigQuery, ETL, pgvector) and Statistics for AI.",
+          "tags": [
+            "teaching"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "samsung",
+      "org": "Universidad de Monterrey (UDEM)",
+      "role": "Samsung Innovation Campus Instructor, AI Courses (two editions)",
+      "location": "Remote",
+      "start": "2024-11",
+      "end": "2026-04",
+      "bullets": [
+        {
+          "text": "Taught applied AI, machine learning, and deep learning to cohorts of fewer than 30 students (editions 2024-2025 and 2025-2026), with a public RAG example.",
+          "tags": [
+            "teaching"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adamson",
+      "org": "Adamson Lab, Dalhousie University",
+      "role": "Research Intern: Ultrasound Image Analysis",
+      "location": "Nova Scotia, Canada",
+      "start": "2023-08",
+      "end": "2024-12",
+      "bullets": [
+        {
+          "text": "Developed ultrasound bone-surface segmentation (local-phase and rigid-object filtering) and 3D visualization of femoral head surfaces for hip arthroscopy, evaluated with surface-error and Dice/IoU metrics on healthy-volunteer data and in a simulated environment; used DICOM data; two peer-reviewed papers (ARTIIS 2024, Mexican Conference on Pattern Recognition 2024).",
+          "tags": [
+            "imaging",
+            "research"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mife",
+      "org": "Universidad de Monterrey (UDEM)",
+      "role": "Research Intern: Radiomics",
+      "location": "Nuevo León, Mexico",
+      "start": "2021-08",
+      "end": "2022-08",
+      "bullets": [
+        {
+          "text": "Developed MIFE, an open web platform for standardized radiomics feature extraction from medical images with DICOM support (Procedia Computer Science, Elsevier, 2023).",
+          "tags": [
+            "imaging",
+            "research"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ciibi",
+      "org": "Biomedical and Informatics Research and Innovation Center (CIIBI)",
+      "role": "Collaborator",
+      "location": "Zacatecas, Mexico",
+      "start": "2019-01",
+      "end": "2024-09",
+      "bullets": [
+        {
+          "text": "Development of biomedical equipment and ventilation projects; national representative in Huawei Seeds For The Future 2020, leading an IoT-based medical solutions team.",
+          "tags": [
+            "research"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ciiam",
+      "org": "Mexican Automotive Research and Innovation Center (CIIAM)",
+      "role": "Collaborator",
+      "location": "Zacatecas, Mexico",
+      "start": "2018-02",
+      "end": "2024-04",
+      "bullets": [
+        {
+          "text": "Participation and leadership in national autonomous driving and space technology competitions, including 1st National Place in AutoModelCar 2022.",
+          "tags": [
+            "research"
+          ]
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "school": "Tecnológico de Monterrey",
+      "degree": "Ph.D. in Computer Science",
+      "location": "Nuevo León, Mexico",
+      "start": "2025-01",
+      "end": null
+    },
+    {
+      "school": "Universidad Autónoma de Zacatecas",
+      "degree": "M.Sc. in Information Processing Sciences",
+      "location": "Zacatecas, Mexico",
+      "start": "2022-08",
+      "end": "2024-09"
+    },
+    {
+      "school": "Universidad Autónoma de Zacatecas",
+      "degree": "B.Eng. in Electronics, Biomedical Specialization",
+      "location": "Zacatecas, Mexico",
+      "start": "2017-08",
+      "end": "2021-12"
+    }
+  ],
+  "skills": {
+    "imaging": {
+      "label": "Image analysis",
+      "items": "Python (OpenCV, SimpleITK), Fiji/ImageJ, flat-field correction, rolling-ball and top-hat background subtraction, bias-field correction, normalization, denoising, registration, skull stripping, multichannel and multimodal fusion (MRI, fMRI, DTI), segmentation, radiomics, DICOM and image metadata, MedMNIST"
+    },
+    "dl": {
+      "label": "Deep learning",
+      "items": "PyTorch, TensorFlow, Keras, Scikit-learn, Hugging Face; Vision Transformers, ConvNeXt, diffusion models (as co-author); NLP; OCR and document AI"
+    },
+    "ml": {
+      "label": "ML & statistics",
+      "items": "supervised and unsupervised learning, optimization, Bayesian methods, anomaly detection and monitoring, model validation and evaluation, feature engineering; PyTorch, TensorFlow, Scikit-learn, Pandas, Jupyter, Hugging Face; NLP, OCR, document AI"
+    },
+    "agents": {
+      "label": "Agents & LLMs",
+      "items": "multi-step and multi-agent orchestration, model routing, tool/function calling, MCP, LangGraph, LangChain, LlamaIndex; OpenAI, Anthropic/Gemini, open-source models; RAG (embeddings, pgvector, FAISS, hybrid search, citations); prompt engineering; fine-tuning (LoRA/QLoRA, vision-language models); GitHub Copilot, Claude Code"
+    },
+    "eval": {
+      "label": "Evaluation & safety",
+      "items": "golden sets, regression and release-gating evals, LLM-as-judge, reference answers, grading rubrics, agent evaluation, failure analysis, guardrails, prompt-injection defenses, PII redaction, drift monitoring"
+    },
+    "backend": {
+      "label": "Backend & cloud",
+      "items": "Python (6+ years), FastAPI, REST APIs, SQL (BigQuery), Docker, Git, GCP (primary), Azure (VMs, Blob, containers), MLflow"
+    },
+    "cloud": {
+      "label": "Cloud",
+      "items": "GCP (primary), Azure (VMs, Blob Storage, containers), Docker, FastAPI"
+    }
+  },
+  "courses": [
+    {
+      "title": "AI Agents and Agentic AI Architecture in Python",
+      "org": "Vanderbilt University (Coursera)",
+      "date": "2025-11"
+    },
+    {
+      "title": "AI for Healthcare Systems",
+      "org": "University of Colorado",
+      "date": "2026-05"
+    },
+    {
+      "title": "Visualizing the Living Body: Diagnostic Imaging",
+      "org": "Yale University (Coursera)",
+      "date": "2025-11"
+    },
+    {
+      "title": "Computer Vision Specialization",
+      "org": "University of Colorado Boulder (Coursera)",
+      "date": "2025-11"
+    },
+    {
+      "title": "Generative AI and LLMs: Architecture and Data Preparation",
+      "org": "IBM (Coursera)",
+      "date": "2025-04",
+      "url": "https://coursera.org/verify/JPM0Y7R4YNZX"
+    },
+    {
+      "title": "Neuroscience and Neuroimaging Specialization",
+      "org": "Johns Hopkins University (Coursera)",
+      "date": "2024-02",
+      "url": "https://coursera.org/verify/specialization/9CNPSL7ZQPLFU"
+    },
+    {
+      "title": "Image and Video Processing: From Mars to Hollywood with a Stop at the Hospital",
+      "org": "Duke University (Coursera)",
+      "date": "2020-09",
+      "url": "https://coursera.org/verify/9Q2VM5ZXDU3Q"
+    }
+  ],
+  "awards": [
+    {
+      "title": "2022 State Youth Award in Science and Technology",
+      "org": "Government of Zacatecas",
+      "note": "Highest youth recognition of the state, for a sustained research trajectory with emphasis on AI in healthcare."
+    },
+    {
+      "title": "Best Thesis in the Engineering Area (award and medal)",
+      "org": "Universidad Autónoma de Zacatecas",
+      "note": "2nd Institutional Thesis Competition. Thesis: web tool for standardized radiomic feature extraction (MIFE)."
+    },
+    {
+      "title": "2024 Municipal Youth Award",
+      "org": "City Council of Guadalupe, Zacatecas",
+      "note": "Academic excellence and social commitment through medical technology projects and youth science training."
+    },
+    {
+      "title": "1st National Place, AutoModelCar",
+      "org": "Mexican Robotics Tournament 2022",
+      "note": ""
+    },
+    {
+      "title": "2nd National Place, ActInSpace 2022",
+      "org": "International aerospace innovation competition",
+      "note": "Astronaut medical monitoring systems."
+    },
+    {
+      "title": "National Representative, Huawei Seeds For The Future 2020",
+      "org": "Huawei",
+      "note": "Leader of the national team developing IoT-based medical solutions."
+    }
+  ],
+  "projects": [
+    {
+      "title": "MIFE",
+      "text": "Open web platform for standardized radiomics feature extraction from medical images, with DICOM support.",
+      "url": "https://doi.org/10.1016/j.procs.2023.09.017",
+      "tags": [
+        "imaging"
+      ]
+    },
+    {
+      "title": "Multi-agent Alzheimer's prognosis",
+      "text": "Ph.D. thesis: specialist agents with a coordinator, multimodal inputs, and retrieval-based grounding.",
+      "url": "",
+      "tags": [
+        "imaging",
+        "agents"
+      ]
+    },
+    {
+      "title": "Negotiation architectures tournament",
+      "text": "Nine negotiation architectures compared in carrier-shipper matching markets (first author).",
+      "url": "https://arxiv.org/abs/2611.15838",
+      "tags": [
+        "research",
+        "agents"
+      ]
+    }
+  ],
+  "publications": [
+    {
+      "year": 2026,
+      "title": "Caption-based Alzheimer's and mild cognitive impairment diagnosis at baseline using hybrid and transformer-based models",
+      "authors": "E de Avila-Armenta, S Hussain, JH Toscano-Martínez, et al.",
+      "venue": "SPIE Medical Imaging 2026, Vancouver, Canada",
+      "doi": "10.1117/12.3081037",
+      "topics": [
+        "imaging"
+      ]
+    },
+    {
+      "year": 2026,
+      "title": "Simultaneous dual-view mammogram synthesis using denoising diffusion probabilistic models",
+      "authors": "JA Garza-Abdala, GA Fumagal-González, E de Avila-Armenta, S Hussain, et al.",
+      "venue": "SPIE Medical Imaging 2026, Vancouver, Canada",
+      "doi": "10.1117/12.3085045",
+      "topics": [
+        "imaging"
+      ]
+    },
+    {
+      "year": 2026,
+      "title": "The largest validation of the Mirai model for 5-year breast cancer risk prediction in Mexican women",
+      "authors": "S Hussain, E de Avila-Armenta, JA Garza-Abdala, et al.",
+      "venue": "SPIE Medical Imaging 2026, Vancouver, Canada",
+      "doi": "10.1117/12.3085920",
+      "topics": [
+        "imaging"
+      ]
+    },
+    {
+      "year": 2026,
+      "title": "Cerebellar dysconnectivity in schizophrenia spectrum: task-based functional connectivity analysis and cognitive stratification",
+      "authors": "DSM Rosales-Gurmendi, S Hussain, E de Avila-Armenta, et al.",
+      "venue": "Frontiers in Psychiatry, 17, 1796599",
+      "doi": "10.3389/fpsyt.2026.1796599",
+      "topics": [
+        "imaging"
+      ]
+    },
+    {
+      "year": 2026,
+      "title": "A ConvNeXt-Transformer Approach for Automated Conclusion Generation from Mammography",
+      "authors": "E de Avila-Armenta, B Bosques-Palomo, GA Fumagal-González, et al.",
+      "venue": "Under review, IEEE Journal of Biomedical and Health Informatics (preprint)",
+      "doi": "10.36227/techrxiv.174961777.73581678/v1",
+      "topics": [
+        "imaging"
+      ]
+    },
+    {
+      "year": 2026,
+      "title": "Before AI Agents Negotiate for Us: A Competitive Tournament of Rule-Based, Search, Optimization, Learned, and Language-Model Negotiators Under Scarcity",
+      "authors": "E de Avila-Armenta, et al.",
+      "venue": "arXiv preprint",
+      "arxiv": "2611.15838",
+      "topics": [
+        "agents",
+        "ml"
+      ]
+    },
+    {
+      "year": 2026,
+      "title": "Latency, Speech Recognition and Turn-Taking in Voice Agents for Spanish Phone Negotiation: An Externally Measured Comparison of Pipecat, LiveKit and GPT-Live",
+      "authors": "J Popoca Moran, E de Avila-Armenta, et al.",
+      "venue": "arXiv preprint",
+      "arxiv": "2611.19118",
+      "topics": [
+        "agents"
+      ]
+    },
+    {
+      "year": 2025,
+      "title": "MammoRGB: Dual-View Mammogram Synthesis Using Denoising Diffusion Probabilistic Models",
+      "authors": "JA Garza-Abdala, GA Fumagal-González, E de Avila-Armenta, et al.",
+      "venue": "arXiv cs.CV / cs.AI",
+      "doi": "10.48550/arXiv.2511.22759",
+      "topics": [
+        "imaging"
+      ]
+    },
+    {
+      "year": 2025,
+      "title": "Radiology Report Generation with Layer-Wise Anatomical Attention",
+      "authors": "ED Muñiz-De-León, E de Avila-Armenta, A Martínez-Torteya, et al.",
+      "venue": "arXiv cs.CV",
+      "doi": "10.48550/arXiv.2512.16841",
+      "topics": [
+        "imaging"
+      ]
+    },
+    {
+      "year": 2024,
+      "title": "Femoral Head Surface Segmentation Using Ultrasound Images: A Local Phase and Rigid Filtering Approach",
+      "authors": "E de Avila-Armenta, JM Celaya-Padilla, RBA Adamson, et al.",
+      "venue": "ARTIIS 2024, CCIS vol. 2348, Springer",
+      "doi": "10.1007/978-3-031-83435-6_20",
+      "topics": [
+        "imaging"
+      ]
+    },
+    {
+      "year": 2024,
+      "title": "Ultrasound Bone Surface Segmentation for Hip Joint Arthroscopy: Evaluating Local Phase-Based and Rigid Object Filtering in a Simulated Environment",
+      "authors": "E de Avila-Armenta, JM Celaya-Padilla, RBA Adamson, et al.",
+      "venue": "Mexican Conference on Pattern Recognition 2024, Springer",
+      "doi": "10.1007/978-3-031-62836-8_25",
+      "topics": [
+        "imaging"
+      ]
+    },
+    {
+      "year": 2024,
+      "title": "Breast Tumor Classification Using Mammography Image Descriptors: A Machine Learning Hard Voting Ensemble Approach",
+      "authors": "E de Avila-Armenta, GE Gutierrez-Banuelos, JM Celaya-Padilla, et al.",
+      "venue": "IFMBE Latin American Conference on Digital Health 2024, Springer",
+      "doi": "10.1007/978-3-031-88064-3_2",
+      "topics": [
+        "imaging"
+      ]
+    },
+    {
+      "year": 2024,
+      "title": "MRI-Based Brain Tumor Classification: A Texture Analysis and Machine Learning Approach",
+      "authors": "JM Mercado-Blanco, MA Soto-Murillo, JI Galván-Tejada, E de Avila-Armenta, et al.",
+      "venue": "ARTIIS 2024, CCIS vol. 2348, Springer",
+      "doi": "10.1007/978-3-031-83435-6_18",
+      "topics": [
+        "imaging"
+      ]
+    },
+    {
+      "year": 2024,
+      "title": "Basal Cell Carcinoma and Squamous Cell Carcinoma Classification Using MobileNet Architecture",
+      "authors": "JI Ríos-Ríos, A Martínez-Torteya, E de Avila-Armenta, et al.",
+      "venue": "Latin American Conference on Biomedical Engineering 2024, Springer",
+      "doi": "10.1007/978-3-031-89514-2_25",
+      "topics": [
+        "imaging"
+      ]
+    },
+    {
+      "year": 2024,
+      "title": "Early Diagnosis of Parkinson's Disease Through Machine Learning and Voice Signals",
+      "authors": "YO Varela-Arellano, MA Soto-Murillo, E de Avila-Armenta, et al.",
+      "venue": "Latin American Conference on Biomedical Engineering 2024, Springer",
+      "doi": "10.1007/978-3-031-89514-2_23",
+      "topics": [
+        "ml"
+      ]
+    },
+    {
+      "year": 2024,
+      "title": "Analysis of the Correct Execution of Free Squats for Injury Prevention: A Genetic Algorithm Approach",
+      "authors": "S Guzmán-Alfaro, JI Ríos-Ríos, E de Avila-Armenta, et al.",
+      "venue": "ARTIIS 2024, CCIS vol. 2348, Springer",
+      "topics": [
+        "ml"
+      ]
+    },
+    {
+      "year": 2023,
+      "title": "MIFE: An Easy-to-Use Web-Based Tool for Standardized Radiomics Features Extraction in Medical Images",
+      "authors": "E de Avila-Armenta, JM Celaya-Padilla, JI Galván-Tejada, et al.",
+      "venue": "Procedia Computer Science (Elsevier), 2023",
+      "doi": "10.1016/j.procs.2023.09.017",
+      "topics": [
+        "imaging"
+      ]
+    }
+  ],
+  "teaching_merged": {
+    "org": "Tecnológico de Monterrey & UDEM",
+    "role": "Adjunct Professor (Profesor de Cátedra), Tec de Monterrey; Samsung Innovation Campus Instructor, UDEM",
+    "location": "Nuevo León, Mexico",
+    "start": "2024-11",
+    "end": null,
+    "bullet": "Teach Data Engineering (BigQuery, ETL, pgvector) and Statistics for AI since Aug 2026; taught applied AI, ML, and deep learning to cohorts of fewer than 30 students (2024-2026), with a public RAG example."
+  }
+}
