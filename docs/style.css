@@ -303,3 +303,52 @@ dialog.skdlg::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
 .theming,.theming *{transition:background-color .45s ease,color .45s ease,border-color .45s ease,fill .45s ease,stroke .45s ease!important}
 @media (max-width:700px){.nav-in{gap:10px}.tt{width:34px;height:34px}}
 @media (prefers-reduced-motion:reduce){.tt,.tt *{transition:none!important}.theming,.theming *{transition:none!important}}
+
+/* phone layout polish */
+@media (max-width:700px){
+  /* experience: more room for the text */
+  .timeline{padding-left:40px}
+  .track{left:12px}
+  .badge{width:28px;height:28px;border-width:2px;box-shadow:0 0 0 3px var(--accent-soft)}
+  .badge .sc{inset:3px;width:18px;height:18px}
+  .job{padding:14px 14px 14px 14px}
+  .job ul{padding-left:1.05em}
+  .job li{font-size:.95rem}
+  /* publications: year becomes a sticky bar above its items, so text uses the full width */
+  .ygroup{display:block;padding-bottom:0}
+  .ygroup:before{display:none}
+  .yhead{top:54px;display:flex;align-items:baseline;gap:10px;text-align:left;padding:8px 0;margin-bottom:4px;
+    background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:2px solid var(--accent)}
+  .yhead:after{display:none}
+  .yhead .y{font-size:1.5rem}
+  .yhead .yc{margin:0;font-size:.8rem}
+  .ygroup .pubs li{padding:14px 0}
+  /* top bar: fade at the edge hints that the links scroll */
+  .nav nav{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:18px;scrollbar-width:none}
+  .nav nav::-webkit-scrollbar{display:none}
+  section{padding:34px 0}
+  h2{font-size:1.5rem}
+}
+
+/* hamburger menu (phones) */
+.burger{display:none}
+@media (max-width:700px){
+  .burger{flex:none;display:grid;align-content:center;justify-items:center;gap:5px;width:38px;height:38px;padding:0;border-radius:50%;cursor:pointer;background:var(--surface);border:1px solid var(--line);transition:border-color .2s,background .2s}
+  .burger span{display:block;width:17px;height:2px;border-radius:2px;background:var(--accent);transition:transform .3s cubic-bezier(.3,1.2,.4,1),opacity .2s}
+  .burger:hover{border-color:var(--accent)}
+  .menu-open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-open .burger span:nth-child(2){opacity:0;transform:scaleX(.3)}
+  .menu-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .nav .brand{margin-right:auto}
+  .nav nav{position:absolute;top:100%;left:0;right:0;display:flex;flex-direction:column;gap:0;margin:0;padding:6px 16px 14px;overflow:visible;
+    -webkit-mask-image:none;mask-image:none;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 18px 30px -18px rgba(0,0,0,.45);
+    opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .22s,transform .22s,visibility 0s .22s}
+  .nav nav a{padding:13px 4px;font-size:1.05rem;border-bottom:1px solid var(--line);color:var(--ink)}
+  .nav nav a:last-child{border-bottom:0}
+  .menu-open nav{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  .nav nav a{opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s,color .2s}
+  .menu-open nav a{opacity:1;transform:none}
+  .menu-open nav a:nth-child(2){transition-delay:.04s}.menu-open nav a:nth-child(3){transition-delay:.08s}
+  .menu-open nav a:nth-child(4){transition-delay:.12s}.menu-open nav a:nth-child(5){transition-delay:.16s}
+}
+@media (prefers-reduced-motion:reduce){.burger span,.nav nav,.nav nav a{transition:none!important}}
