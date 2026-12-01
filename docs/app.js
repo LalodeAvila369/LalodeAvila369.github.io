@@ -3,6 +3,32 @@
   var yr = document.getElementById("yr");
   if (yr) yr.textContent = new Date().getFullYear();
 
+  // light / dark theme toggle (remembers the choice; follows the system until you choose)
+  var tt = document.getElementById("themetoggle");
+  if (tt) {
+    var root = document.documentElement;
+    var label = function () {
+      var dark = root.getAttribute("data-theme") === "dark";
+      tt.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+      tt.setAttribute("title", dark ? "Light theme" : "Dark theme");
+    };
+    label();
+    tt.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.classList.add("theming");
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      label();
+      setTimeout(function () { root.classList.remove("theming"); }, 500);
+    });
+    try {
+      matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
+        var saved = null; try { saved = localStorage.getItem("theme"); } catch (x) {}
+        if (!saved) { root.setAttribute("data-theme", e.matches ? "dark" : "light"); label(); }
+      });
+    } catch (e) {}
+  }
+
   // reveal on scroll
   var rv = document.querySelectorAll("section:not(.hero), .card.media");
   if ("IntersectionObserver" in window) {
