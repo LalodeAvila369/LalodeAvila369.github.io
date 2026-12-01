@@ -5,6 +5,7 @@
     "short_name": "E. de Avila-Armenta",
     "title": "AI Research Engineer",
     "tagline": "AI for medical imaging and healthcare. Ph.D. candidate, building and evaluating models from research to production.",
+    "statement": "I build what the problem needs, not what the hype suggests.",
     "location": "Nuevo León, Mexico",
     "email": "eddeav98@gmail.com",
     "links": {
@@ -517,6 +518,13 @@
             "imaging",
             "research"
           ]
+        },
+        {
+          "text": "Research stay at UDEM to complete the B.Eng. requirements: led the project \"Development of a Web Platform for Standardized Radiomic Feature Extraction\", which became the basis of the engineering thesis.",
+          "tags": [
+            "research"
+          ],
+          "site_only": true
         }
       ],
       "scene": "formula",
@@ -548,6 +556,27 @@
           "tags": [
             "research"
           ]
+        },
+        {
+          "text": "Orthotics adaptation with CAD software and new fabrication technologies to reduce costs, presented at the CLAIB and CNIB congresses (Cancún, 2019).",
+          "tags": [
+            "research"
+          ],
+          "site_only": true
+        },
+        {
+          "text": "During the COVID-19 pandemic, joined the team building protective face shields (3D printing and laser cutting), biosafety capsules for transporting COVID-19 patients, and a clinical-grade mechanical ventilator.",
+          "tags": [
+            "research"
+          ],
+          "site_only": true
+        },
+        {
+          "text": "Huawei Seeds For The Future 2020: project on wearables and IoT for remote medical monitoring to prevent nosocomial infections; selected as Mexico's international representative and as one of four national spokespeople of the program.",
+          "tags": [
+            "research"
+          ],
+          "site_only": true
         }
       ],
       "scene": "medical",
@@ -557,12 +586,15 @@
           "items": [
             "biomedical equipment",
             "ventilation projects",
-            "IoT-based medical solutions"
+            "IoT-based medical solutions",
+            "CAD",
+            "3D printing and laser cutting",
+            "wearables"
           ]
         }
       ],
       "short": [
-        "Biomedical equipment and ventilation projects; national representative, Huawei Seeds For The Future 2020."
+        "Orthotics, COVID-19 protective equipment and ventilator projects; national representative and spokesperson, Huawei Seeds For The Future 2020."
       ]
     },
     {
@@ -578,6 +610,34 @@
           "tags": [
             "research"
           ]
+        },
+        {
+          "text": "1st State Place at InnovaHack 2018 (Agrotechnology vertical, COZCyT) as team captain of \"Autonomous Pest Detector\": scale-model autonomous cars for early pest detection in crops.",
+          "tags": [
+            "research"
+          ],
+          "site_only": true
+        },
+        {
+          "text": "1st State Place at Hackaton Zacatecas 2018 (Agrotechnology vertical, State Ministry of Economy) as captain of \"PlagNomus\", an improved version of the same proposal.",
+          "tags": [
+            "research"
+          ],
+          "site_only": true
+        },
+        {
+          "text": "1st National Place at the Mexican Space Agency's Misiones Espaciales México 2018 (medical-biological challenges for living on Mars) as developer in team \"Space-CIIAM\": a controlled artificial environment with VR, artificial light, and air conditioning to address circadian-rhythm mismatch.",
+          "tags": [
+            "research"
+          ],
+          "site_only": true
+        },
+        {
+          "text": "Autonomous scale-vehicle competitions (AutoModelCar) as developer: 3rd National Place at Talent Land 2019 (team CIIAM/CIIBI), 3rd National Place in the virtual edition at the Torneo Mexicano de Robótica 2021 (Team CIIAM), and 1st National Place at the Torneo Mexicano de Robótica 2022 (team DevCIIAM).",
+          "tags": [
+            "research"
+          ],
+          "site_only": true
         }
       ],
       "scene": "car",
@@ -587,12 +647,15 @@
           "items": [
             "autonomous driving",
             "space technology competitions",
-            "AutoModelCar"
+            "AutoModelCar",
+            "team captain",
+            "scale-model autonomous cars",
+            "VR environments"
           ]
         }
       ],
       "short": [
-        "Autonomous driving and space technology competitions; 1st place, AutoModelCar 2022."
+        "Autonomous driving and space technology competitions: 1st National Place, Misiones Espaciales México 2018 and AutoModelCar 2022; 1st State Place, InnovaHack and Hackaton Zacatecas 2018."
       ]
     }
   ],

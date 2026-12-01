@@ -3,3 +3,4 @@ build/*.log
 build/*.out
 __pycache__/
 build/*.pdf
+antiqueCV.tex
