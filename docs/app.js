@@ -29,6 +29,21 @@
     } catch (e) {}
   }
 
+  // mobile menu (hamburger)
+  var burger = document.getElementById("burger"), navbar = document.querySelector(".nav");
+  if (burger && navbar) {
+    var setMenu = function (o) {
+      navbar.classList.toggle("menu-open", o);
+      burger.setAttribute("aria-expanded", String(o));
+      burger.setAttribute("aria-label", o ? "Close menu" : "Open menu");
+    };
+    burger.addEventListener("click", function (e) { e.stopPropagation(); setMenu(!navbar.classList.contains("menu-open")); });
+    navbar.querySelectorAll("#mainnav a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+    document.addEventListener("click", function (e) { if (!navbar.contains(e.target)) setMenu(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { setMenu(false); } });
+    window.addEventListener("resize", function () { if (window.innerWidth > 700) setMenu(false); });
+  }
+
   // reveal on scroll
   var rv = document.querySelectorAll("section:not(.hero), .card.media");
   if ("IntersectionObserver" in window) {
