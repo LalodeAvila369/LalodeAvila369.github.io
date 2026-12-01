@@ -80,6 +80,59 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") { setOpen(false); mb.focus(); } });
   }
 
+  // skills mind map: Skills in the centre, branches around it, leaves open outward
+  var mind = document.getElementById("mind");
+  if (mind) {
+    var svg = mind.querySelector(".m-lines");
+    var NS = "http://www.w3.org/2000/svg";
+    var drawLines = function () {
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      if (getComputedStyle(svg).display === "none") return;
+      var m = mind.getBoundingClientRect(), core = mind.querySelector(".m-core").getBoundingClientRect();
+      svg.setAttribute("viewBox", "0 0 " + m.width + " " + m.height);
+      var cx = core.left - m.left + core.width / 2, cy = core.top - m.top + core.height / 2, cr = core.width / 2;
+      var add = function (d, open) {
+        var p = document.createElementNS(NS, "path");
+        p.setAttribute("d", d);
+        p.setAttribute("class", "m-line" + (open ? " on" : ""));
+        svg.appendChild(p);
+      };
+      mind.querySelectorAll(".m-branch").forEach(function (br) {
+        var left = br.classList.contains("l"), open = br.classList.contains("open");
+        var nr = br.querySelector(".m-node").getBoundingClientRect();
+        var ny = nr.top - m.top + nr.height / 2;
+        var nx = left ? nr.right - m.left : nr.left - m.left;      // node edge facing the core
+        var sx = left ? cx - cr : cx + cr;
+        var k = (nx - sx) * 0.5;
+        add("M" + sx + " " + cy + " C" + (sx + k) + " " + cy + " " + (nx - k) + " " + ny + " " + nx + " " + ny, open);
+        if (open) {
+          var lr = br.querySelector(".m-leaves").getBoundingClientRect();
+          var ox = left ? nr.left - m.left : nr.right - m.left;     // outer edge of the node
+          var lx = left ? lr.right - m.left : lr.left - m.left;
+          var ly = Math.min(Math.max(ny, lr.top - m.top + 18), lr.bottom - m.top - 18), kk = (lx - ox) * 0.5;
+          add("M" + ox + " " + ny + " C" + (ox + kk) + " " + ny + " " + (lx - kk) + " " + ly + " " + lx + " " + ly, true);
+        }
+      });
+    };
+    mind.querySelectorAll(".m-node").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var br = b.parentNode, o = !br.classList.contains("open");
+        if (o && getComputedStyle(svg).display !== "none") {      // one open branch per side keeps the map balanced
+          mind.querySelectorAll(".m-branch." + (br.classList.contains("l") ? "l" : "r") + ".open").forEach(function (x) {
+            x.classList.remove("open"); x.querySelector(".m-node").setAttribute("aria-expanded", "false");
+          });
+        }
+        br.classList.toggle("open", o);
+        b.setAttribute("aria-expanded", String(o));
+        drawLines();
+      });
+    });
+    window.addEventListener("resize", drawLines);
+    window.addEventListener("load", drawLines);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawLines);
+    drawLines();
+  }
+
   // publication filters
   var chips = document.querySelectorAll(".filters .chip");
   var items = document.querySelectorAll(".pubs li");
@@ -92,11 +145,10 @@
         var t = (li.getAttribute("data-topics") || "").split(" ");
         li.hidden = !(f === "all" || t.indexOf(f) !== -1);
       });
-      document.querySelectorAll(".year").forEach(function (h) {
-        var ul = h.nextElementSibling;
-        var any = ul && ul.querySelector("li:not([hidden])");
-        h.hidden = !any;
-        if (ul) ul.hidden = !any;
+      document.querySelectorAll(".ygroup").forEach(function (g) {
+        var n = g.querySelectorAll("li:not([hidden])").length;
+        g.hidden = n === 0;
+        g.querySelector(".yc").textContent = n + " publication" + (n === 1 ? "" : "s");
       });
     });
   });

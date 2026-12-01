@@ -314,7 +314,10 @@ def render_site(cv, pdfs):
             topics = " ".join(x.get("topics", []))
             items.append(f'<li data-topics="{topics}"><span class="pt">{t}</span>'
                          f'<span class="pa">{authors}</span><span class="pv">{html.escape(x["venue"])}</span></li>')
-        pub_html.append(f'<h3 class="year">{y}</h3><ul class="pubs">{"".join(items)}</ul>')
+        pub_html.append(
+            f'<div class="ygroup" data-year="{y}"><div class="yhead"><span class="y">{y}</span>'
+            f'<span class="yc">{len(items)} publication{"s" if len(items) != 1 else ""}</span></div>'
+            f'<ul class="pubs">{"".join(items)}</ul></div>')
 
     edu = "".join(
         f'<li><strong>{html.escape(e["degree"])}</strong><br><span class="org">{html.escape(e["school"])}</span>'
@@ -357,10 +360,18 @@ def render_site(cv, pdfs):
                 cur += ch
         out.append(cur.strip())
         return [o for o in out if o]
-    skill_cards = "".join(
-        f'<div class="skillbox"><h3>{html.escape(cv["skills"][g]["label"])}</h3><ul class="chips">'
-        + "".join(f"<li>{html.escape(i)}</li>" for i in split_items(cv["skills"][g]["items"])) + "</ul></div>"
-        for g in ("agents", "dl", "ml", "eval", "imaging", "backend"))
+    branches = []
+    for n, g in enumerate(("agents", "dl", "ml", "eval", "imaging", "backend")):
+        its = split_items(cv["skills"][g]["items"])
+        leaves = "".join(f'<li style="--i:{k}">{html.escape(i)}</li>' for k, i in enumerate(its))
+        side = "l" if n < 3 else "r"
+        branches.append(
+            f'<div class="m-branch {side}" style="--r:{n % 3 + 1}"><button type="button" class="m-node" aria-expanded="false">'
+            f'{html.escape(cv["skills"][g]["label"])}<span class="m-n">{len(its)}</span></button>'
+            f'<ul class="m-leaves">{leaves}</ul></div>')
+    skill_cards = ('<div class="mind" id="mind"><svg class="m-lines" aria-hidden="true"></svg>'
+                   '<div class="m-core"><span>Skills</span></div>' + "".join(branches) + '</div>'
+                   '<p class="muted m-hint">Click a branch to open it.</p>')
     theses = "".join(
         f'<li><strong>{html.escape(t["title"])}</strong><br><span class="note">{html.escape(t["en"])}</span><br>'
         f'<span class="org">{html.escape(t["org"])} &middot; {fmt_date(t["date"])}</span></li>'
@@ -453,7 +464,7 @@ def render_site(cv, pdfs):
 
   <section id="skills">
     <h2>Skills &amp; technologies</h2>
-    <div class="skillgrid">{skill_cards}</div>
+    {skill_cards}
   </section>
 
   <section id="publications">
