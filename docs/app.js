@@ -62,9 +62,20 @@
   var menu = document.getElementById("dlmenu");
   if (menu) {
     var mb = menu.querySelector("button");
-    var setOpen = function (o) { menu.classList.toggle("open", o); mb.setAttribute("aria-expanded", String(o)); };
+    var fan = menu.querySelector(".dlfan");
+    var place = function () {
+      var r = mb.getBoundingClientRect(), R = fan.getBoundingClientRect().width, vw = document.documentElement.clientWidth, rot = 0;
+      if (r.right + R + 8 > vw) {
+        var cx = r.left + r.width / 2;
+        rot = cx - R * 0.87 >= 8 && cx + R * 0.87 <= vw - 8 ? 90 : 60;
+      }
+      menu.classList.toggle("down", rot !== 0);
+      menu.style.setProperty("--rot", rot + "deg");
+      menu.style.setProperty("--unrot", -rot + "deg");
+    };
+    var setOpen = function (o) { if (o) place(); menu.classList.toggle("open", o); mb.setAttribute("aria-expanded", String(o)); };
     mb.addEventListener("click", function (e) { e.stopPropagation(); setOpen(!menu.classList.contains("open")); });
-    menu.querySelectorAll(".dlopt").forEach(function (a) { a.addEventListener("click", function () { setOpen(false); }); });
+    menu.querySelectorAll(".dlsec").forEach(function (a) { a.addEventListener("click", function () { setOpen(false); }); });
     document.addEventListener("click", function (e) { if (!menu.contains(e.target)) setOpen(false); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") { setOpen(false); mb.focus(); } });
   }

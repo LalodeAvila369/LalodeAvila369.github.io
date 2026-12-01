@@ -365,18 +365,34 @@ def render_site(cv, pdfs):
         f'<li><strong>{html.escape(t["title"])}</strong><br><span class="note">{html.escape(t["en"])}</span><br>'
         f'<span class="org">{html.escape(t["org"])} &middot; {fmt_date(t["date"])}</span></li>'
         for t in cv.get("thesis_committees", []))
-    opts = []
     keys = [k for k in ("imaging", "genai", "datasci") if k in pdfs or k in cv["profiles"]]
+    FR, CY, SPAN = 205, 110, 40            # fan radius, centre y (centre x = 0), degrees per option
+    start = -SPAN * len(keys) / 2
+    sectors = []
     for n, k in enumerate(keys):
-        ang = math.radians(90 + n * 35)           # desktop: fan opens down and to the left
-        mang = math.radians(90 - n * 35)          # phone: fan opens down and to the right
-        r = 138
-        opts.append(
-            f'<a class="dlopt" href="cv/{k}.pdf" download style="--x:{r*math.cos(ang):.0f}px;--y:{r*math.sin(ang):.0f}px;'
-            f'--mx:{r*math.cos(mang):.0f}px;--my:{r*math.sin(mang):.0f}px;--i:{n}" '
-            f'aria-label="Download CV: {html.escape(cv["profiles"][k]["label"])}"><span>{html.escape(cv["profiles"][k]["label"])}</span></a>')
+        lab = cv["profiles"][k]["label"]
+        a0 = math.radians(start + n * SPAN + 1.2)
+        a1 = math.radians(start + (n + 1) * SPAN - 1.2)
+        am = (a0 + a1) / 2
+        pt = lambda ang, rad=FR: (rad * math.cos(ang), CY + rad * math.sin(ang))
+        (x0, y0), (x1, y1) = pt(a0), pt(a1)
+        if " / " in lab:
+            parts = lab.split(" / ", 1); parts[0] += " /"
+        else:
+            w = lab.split(); h = (len(w) + 1) // 2; parts = [" ".join(w[:h]), " ".join(w[h:])]
+        tx, ty = pt(am, FR * 0.62)
+        tsp = "".join(f'<tspan x="{tx:.1f}" dy="{"-0.5em" if i == 0 else "1.2em"}">{html.escape(t)}</tspan>' for i, t in enumerate(parts) if t)
+        sectors.append(
+            f'<a href="cv/{k}.pdf" download class="dlsec" style="--i:{n}" aria-label="Download CV: {html.escape(lab)}">'
+            f'<path d="M0 {CY} L{x0:.1f} {y0:.1f} A{FR} {FR} 0 0 1 {x1:.1f} {y1:.1f} Z" fill="url(#dlg)"/>'
+            f'<text x="{tx:.1f}" y="{ty:.1f}" text-anchor="middle" dominant-baseline="middle">{tsp}</text></a>')
     dl_menu = ('<div class="dlmenu" id="dlmenu"><button class="btn dl" type="button" aria-expanded="false" aria-haspopup="true" '
-               'aria-controls="dlmenu-opts">Download CV</button><div id="dlmenu-opts">' + "".join(opts) + '</div></div>')
+               'aria-controls="dlmenu-opts">Download CV</button>'
+               f'<svg id="dlmenu-opts" class="dlfan" viewBox="0 0 {FR + 6} {2 * CY}" role="menu" aria-label="Choose a CV">'
+               f'<defs><radialGradient id="dlg" gradientUnits="userSpaceOnUse" cx="0" cy="{CY}" r="{FR}">'
+               '<stop offset="0" stop-color="var(--accent)" stop-opacity="0"/><stop offset=".2" stop-color="var(--accent)" stop-opacity=".05"/>'
+               '<stop offset=".6" stop-color="var(--accent)" stop-opacity=".78"/><stop offset="1" stop-color="var(--accent)" stop-opacity="1"/>'
+               '</radialGradient></defs>' + "".join(sectors) + '</svg></div>')
     cv_buttons = "".join(
         f'<a class="btn ghost" href="cv/{k}.pdf">CV &middot; {html.escape(cv["profiles"][k]["label"])}</a>' for k in pdfs)
 
@@ -405,13 +421,13 @@ def render_site(cv, pdfs):
       <p class="kicker">{html.escape(p['title'])} &middot; Ph.D. candidate</p>
       <h1>{html.escape(p['name'])}</h1>
       <p class="lead">{html.escape(p['tagline'])}</p>
+      <p class="statement">{html.escape(p.get('statement', ''))}</p>
       <div class="actions">
         <a class="btn" href="{p['links']['scholar']}" rel="noopener">Google Scholar</a>
         <a class="btn ghost" href="{p['links']['github']}" rel="noopener">GitHub</a>
         <a class="btn ghost" href="{p['links']['linkedin']}" rel="noopener">LinkedIn</a>
         <a class="btn ghost" href="mailto:{p['email']}">Email</a>
       </div>
-      <div class="actions cvs">{cv_buttons}</div>
     </div>
     {photo}
   </section>
