@@ -3,6 +3,72 @@
   var yr = document.getElementById("yr");
   if (yr) yr.textContent = new Date().getFullYear();
 
+  // reveal on scroll
+  var rv = document.querySelectorAll("section:not(.hero), .card.media");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    rv.forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
+  }
+
+  // scrollytelling badge: moves along the timeline and changes scene per job
+  var tl = document.getElementById("timeline");
+  if (tl) {
+    var badge = tl.querySelector(".badge"), jobs = tl.querySelectorAll(".job"), ticking = false;
+    var update = function () {
+      ticking = false;
+      var r = tl.getBoundingClientRect(), vh = window.innerHeight, mid = vh * 0.45, size = badge.offsetHeight;
+      var y = Math.max(0, Math.min(r.height - size, mid - r.top - size / 2));
+      badge.style.transform = "translateY(" + Math.round(y) + "px)";
+      var best = null, bd = 1e9;
+      jobs.forEach(function (j) {
+        var jr = j.getBoundingClientRect(), d = mid < jr.top ? jr.top - mid : (mid > jr.bottom ? mid - jr.bottom : 0);
+        if (d < bd) { bd = d; best = j; }
+      });
+      if (best) badge.setAttribute("data-scene", best.getAttribute("data-scene"));
+    };
+    var req = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener("scroll", req, { passive: true });
+    window.addEventListener("resize", req);
+    update();
+  }
+
+  // skills dialogs
+  document.querySelectorAll(".sk-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var dlg = document.getElementById(b.getAttribute("aria-controls"));
+      if (dlg && dlg.showModal) dlg.showModal();
+    });
+  });
+  document.querySelectorAll("dialog.skdlg").forEach(function (dlg) {
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    var x = dlg.querySelector(".skx");
+    if (x) x.addEventListener("click", function () { dlg.close(); });
+  });
+
+  // full / short mode and matching CV download
+  var segBtns = document.querySelectorAll(".seg button");
+  function setMode(m, save) {
+    document.body.classList.toggle("mode-short", m === "short");
+    segBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-mode") === m)); });
+    if (save) { try { localStorage.setItem("cvmode", m); } catch (e) {} }
+    window.dispatchEvent(new Event("resize"));
+  }
+  segBtns.forEach(function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-mode"), true); }); });
+  try { var saved = localStorage.getItem("cvmode"); if (saved === "short" || saved === "full") setMode(saved, false); } catch (e) {}
+
+  // radial CV download menu
+  var menu = document.getElementById("dlmenu");
+  if (menu) {
+    var mb = menu.querySelector("button");
+    var setOpen = function (o) { menu.classList.toggle("open", o); mb.setAttribute("aria-expanded", String(o)); };
+    mb.addEventListener("click", function (e) { e.stopPropagation(); setOpen(!menu.classList.contains("open")); });
+    menu.querySelectorAll(".dlopt").forEach(function (a) { a.addEventListener("click", function () { setOpen(false); }); });
+    document.addEventListener("click", function (e) { if (!menu.contains(e.target)) setOpen(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { setOpen(false); mb.focus(); } });
+  }
+
   // publication filters
   var chips = document.querySelectorAll(".filters .chip");
   var items = document.querySelectorAll(".pubs li");

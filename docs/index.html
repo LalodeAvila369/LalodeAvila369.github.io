@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>document.documentElement.classList.add("js")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eduardo de Avila Armenta</title>
@@ -18,16 +19,19 @@
 
 <main id="top" class="wrap">
   <section class="hero">
-    <p class="kicker">AI Research Engineer &middot; Ph.D. candidate</p>
-    <h1>Eduardo de Avila Armenta</h1>
-    <p class="lead">AI for medical imaging and healthcare. Ph.D. candidate, building and evaluating models from research to production.</p>
-    <div class="actions">
-      <a class="btn" href="https://scholar.google.es/citations?user=3j4KFhcAAAAJ&hl=en" rel="noopener">Google Scholar</a>
-      <a class="btn ghost" href="https://github.com/LalodeAvila369" rel="noopener">GitHub</a>
-      <a class="btn ghost" href="https://linkedin.com/in/eduardo-de-avila-armenta-b7366a1ba" rel="noopener">LinkedIn</a>
-      <a class="btn ghost" href="mailto:eddeav98@gmail.com">Email</a>
+    <div class="hero-text">
+      <p class="kicker">AI Research Engineer &middot; Ph.D. candidate</p>
+      <h1>Eduardo de Avila Armenta</h1>
+      <p class="lead">AI for medical imaging and healthcare. Ph.D. candidate, building and evaluating models from research to production.</p>
+      <div class="actions">
+        <a class="btn" href="https://scholar.google.es/citations?user=3j4KFhcAAAAJ&hl=en" rel="noopener">Google Scholar</a>
+        <a class="btn ghost" href="https://github.com/LalodeAvila369" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="https://linkedin.com/in/eduardo-de-avila-armenta-b7366a1ba" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="mailto:eddeav98@gmail.com">Email</a>
+      </div>
+      <div class="actions cvs"><a class="btn ghost" href="cv/imaging.pdf">CV &middot; Medical imaging</a><a class="btn ghost" href="cv/genai.pdf">CV &middot; AI Research / R&amp;D</a><a class="btn ghost" href="cv/datasci.pdf">CV &middot; Data science</a></div>
     </div>
-    <div class="actions cvs"></div>
+    <figure class="portrait"><img src="img/eduardo.jpg" alt="Portrait of Eduardo de Avila Armenta" width="800" height="692"></figure>
   </section>
 
   <section class="band" aria-label="Research interests">
@@ -36,72 +40,128 @@
   </section>
 
   <section id="experience">
-    <h2>Experience</h2>
-    <div class="timeline">
-        <article class="job">
+    <div class="exp-head">
+      <h2>Experience</h2>
+      <div class="modebar">
+        <div class="seg" role="group" aria-label="Level of detail">
+          <button type="button" data-mode="full" aria-pressed="true">Full description</button>
+          <button type="button" data-mode="short" aria-pressed="false">Short version</button>
+        </div>
+        <div class="dlmenu" id="dlmenu"><button class="btn dl" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="dlmenu-opts">Download CV</button><div id="dlmenu-opts"><a class="dlopt" href="cv/imaging.pdf" download style="--x:0px;--y:138px;--mx:0px;--my:138px;--i:0" aria-label="Download CV: Medical imaging"><span>Medical imaging</span></a><a class="dlopt" href="cv/genai.pdf" download style="--x:-79px;--y:113px;--mx:79px;--my:113px;--i:1" aria-label="Download CV: AI Research / R&amp;D"><span>AI Research / R&amp;D</span></a><a class="dlopt" href="cv/datasci.pdf" download style="--x:-130px;--y:47px;--mx:130px;--my:47px;--i:2" aria-label="Download CV: Data science"><span>Data science</span></a></div></div>
+      </div>
+    </div>
+    <div class="timeline" id="timeline"><span class="track" aria-hidden="true"></span><div class="badge" data-scene="truck" aria-hidden="true">
+<svg class="sc sc-truck" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <g class="road"><path d="M2 10h5M0 14h6M3 18h4" opacity=".55"/></g>
+  <path d="M9 9h12v11H9zM21 13h4l3 3.5V20h-7z"/>
+  <circle cx="13" cy="21.5" r="2.4" fill="var(--bg)"/><circle cx="24" cy="21.5" r="2.4" fill="var(--bg)"/>
+  <path class="spoke" d="M13 19.6v3.8" stroke-width="1.2"/><path class="spoke" d="M24 19.6v3.8" stroke-width="1.2"/>
+</svg>
+<svg class="sc sc-brain" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M16 6.5c-2.6-1.7-6.300-.3-6.600 2.800-2.200.5-3.400 3-2.300 5 .1.200.2.300.3.500-1.300 1.500-.8 4 1 4.900.4 2.300 2.800 3.400 4.800 2.700.7.400 1.900.7 2.800.4"/>
+  <path d="M16 6.500c2.600-1.700 6.300-.3 6.600 2.800 2.200.5 3.400 3 2.300 5-.1.200-.2.300-.3.500 1.300 1.500.8 4-1 4.900-.4 2.300-2.800 3.400-4.800 2.700-.7.400-1.900.7-2.800.4"/>
+  <path d="M16 6.500v19.500" opacity=".5"/>
+  <path class="scan" d="M6 8h20" stroke-width="1.8"/>
+</svg>
+<svg class="sc sc-board" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="5" y="7" width="22" height="15" rx="2"/><path d="M2.500 25.500h27"/>
+  <path class="ln l1" d="M9 12h8"/><path class="ln l2" d="M12 15.500h9"/><path class="ln l3" d="M9 19h6"/>
+  <path class="cursor" d="M18.500 18h1.800" stroke-width="2"/>
+</svg>
+<svg class="sc sc-car" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path class="wave w1" d="M11.5 9.5a6.5 6.5 0 0 1 9 0"/><path class="wave w2" d="M9 6.5a10.5 10.5 0 0 1 14 0"/>
+  <path d="M7 22v-5l2.5-5.5h13L25 17v5z"/><circle cx="11.5" cy="23" r="2.2" fill="var(--bg)"/><circle cx="20.5" cy="23" r="2.2" fill="var(--bg)"/>
+</svg>
+<svg class="sc sc-medical" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M16 27C7 20 4 15.5 4 11.5A6 6 0 0 1 16 9a6 6 0 0 1 12 2.5C28 15.5 25 20 16 27z"/>
+  <path class="ecg" pathLength="100" d="M7 16h4l2-4 3 7 2.5-6 1.5 3h5"/>
+</svg>
+<svg class="sc sc-ultrasound" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="11" y="3" width="10" height="5" rx="2"/><path d="M16 8L5 26a22 22 0 0 0 22 0z" opacity=".8"/>
+  <path class="uw u1" d="M10.5 17.5q5.5 4 11 0"/><path class="uw u2" d="M8.5 21.5q7.5 5 15 0"/>
+</svg>
+<svg class="sc sc-formula" viewBox="0 0 32 32" fill="currentColor" stroke="none" font-family="'Source Serif 4',Georgia,serif" text-anchor="middle">
+  <text class="f f1" x="16" y="23" font-size="20">&#931;</text>
+  <text class="f f2" x="16" y="24" font-size="22">&#8747;</text>
+  <text class="f f3" x="16" y="22" font-size="15">&#963;&#178;</text>
+</svg></div>
+        <article class="job" data-scene="truck">
           <div class="job-head">
             <h3>AI Research Engineer</h3>
-            <span class="dates">Aug 2024 &ndash; Present</span>
+            <span class="jr"><span class="dates">Aug 2024 &ndash; Present</span><button class="sk-btn" type="button" aria-haspopup="dialog" aria-controls="sk-freight">Skills</button><dialog class="skdlg" id="sk-freight" aria-label="Skills: Freight Technologies (NASDAQ: FRGT)"><div class="skin"><div class="skhead"><div><h3>AI Research Engineer</h3><p class="org">Freight Technologies (NASDAQ: FRGT)</p></div><button class="skx" type="button" aria-label="Close">&times;</button></div><h4>GenAI &amp; agents</h4><ul class="chips"><li>LLM APIs (OpenAI, Anthropic/Gemini)</li><li>open-source models</li><li>RAG</li><li>chunking</li><li>embeddings</li><li>hybrid search</li><li>pgvector</li><li>FAISS</li><li>structured extraction</li><li>prompt engineering</li><li>LangGraph</li><li>supervisor and specialist agents</li><li>tool calling</li><li>MCP tool servers</li><li>model routing</li><li>human-in-the-loop steps</li></ul><h4>Evaluation &amp; safety</h4><ul class="chips"><li>golden datasets</li><li>regression tests</li><li>release-gating evals</li><li>LLM-as-judge</li><li>human review</li><li>failure analysis</li><li>quality and drift monitoring</li><li>cost and latency dashboards</li><li>guardrails</li><li>PII redaction</li><li>tool-output validation</li><li>prompt-injection defenses</li></ul><h4>Document AI</h4><ul class="chips"><li>OCR engines</li><li>cloud document AI</li><li>layout models</li><li>LLM/VLM extraction</li></ul><h4>ML &amp; data (Zayren.ai)</h4><ul class="chips"><li>graph-based recommendation</li><li>offline evaluation</li><li>A/B testing</li><li>data ingestion</li><li>preprocessing pipelines</li><li>predictive modeling</li><li>model maintenance</li></ul><h4>Backend &amp; cloud</h4><ul class="chips"><li>Python</li><li>FastAPI</li><li>Docker</li><li>GCP</li><li>SQL (BigQuery)</li></ul></div></dialog></span>
           </div>
           <p class="org">Freight Technologies (NASDAQ: FRGT) <span class="loc">&middot; Remote</span></p>
-          <ul><li>Design, build, and operate GenAI solutions in production, integrating LLM APIs (OpenAI, Anthropic/Gemini) and open-source models: RAG question answering (chunking, embeddings, hybrid search, cited answers; pgvector, FAISS), structured extraction, prompt engineering, and multi-agent workflows in LangGraph (supervisor and specialist agents, tools, human-in-the-loop steps) with MCP tool servers and model routing.</li><li>Functional and performance testing of models and agents: golden datasets, regression tests, release-gating evals, LLM-as-judge calibrated against human review; quality and drift monitoring, failure analysis that feeds evals and prompts, and cost and latency dashboards; guardrails (PII redaction, tool-output validation, prompt-injection defenses).</li><li>Choose the simplest approach that works (classic ML or heuristics vs. LLMs and agents); built from scratch a graph-based carrier recommendation engine, benchmarked against the previous rule-based engine in offline evaluation and A/B tests.</li><li>Built a production document-OCR and extraction pipeline (OCR engines, cloud document AI, layout models, LLM/VLM extraction; roughly 90%+ accuracy on thousands of documents) and took it to production; the engineering team integrated it with the TMS.</li><li>First author (led the research and experiments) of <a href="https://arxiv.org/abs/2611.15838" rel="noopener">arXiv:2611.15838</a> (2026): a tournament of nine negotiation architectures (rule-based, search, optimization, learned, LLM) in carrier-shipper matching markets, arising from proposals for the company&#x27;s digital transformation and AI adoption. Second author of <a href="https://arxiv.org/abs/2611.19118" rel="noopener">arXiv:2611.19118</a> (2026), a Spanish phone voice-agent comparison, mentoring its first author, a trainee.</li></ul>
+          <ul class="full"><li>Design, build, and operate GenAI solutions in production: RAG question answering with cited answers, structured extraction, prompt engineering, and multi-agent workflows with tools, human-in-the-loop steps, and model routing.</li><li>Functional and performance testing of models and agents: golden datasets, regression tests, release-gating evals, LLM-as-judge calibrated against human review; quality and drift monitoring, failure analysis that feeds evals and prompts, and cost and latency dashboards; guardrails (PII redaction, tool-output validation, prompt-injection defenses).</li><li>Choose the simplest approach that works (classic ML or heuristics vs. LLMs and agents). For <a href="https://zayren.ai" rel="noopener">Zayren.ai</a>, the AI Lab&#x27;s freight platform for the US-Mexico corridor, built the graph-based carrier recommendation engine from scratch (benchmarked against the previous rule-based engine in offline evaluation and A/B tests) and worked on the AI pricing tool: data ingestion, preprocessing, modeling, evaluation, and maintenance.</li><li>Built a document-OCR and extraction pipeline (OCR, layout models, LLM/VLM extraction; roughly 90%+ accuracy on thousands of documents); it is in QA and already used in production, and the engineering team integrated it with the TMS.</li><li>First author (led the research and experiments) of <a href="https://arxiv.org/abs/2611.15838" rel="noopener">arXiv:2611.15838</a> (2026): a tournament of nine negotiation architectures (rule-based, search, optimization, learned, LLM) in carrier-shipper matching markets, arising from proposals for the company&#x27;s digital transformation and AI adoption. Second author of <a href="https://arxiv.org/abs/2611.19118" rel="noopener">arXiv:2611.19118</a> (2026), a Spanish phone voice-agent comparison, mentoring its first author, a trainee.</li></ul>
+          <ul class="short"><li>Build and operate production GenAI: RAG, structured extraction and multi-agent workflows, with evaluation and guardrails.</li><li>Zayren.ai: built the graph-based carrier recommender from scratch (A/B tested against the rule-based engine) and worked on the AI freight pricing tool: data ingestion, preprocessing, modeling, evaluation, maintenance.</li><li>Document-OCR and extraction pipeline (roughly 90%+ accuracy), in QA and already used in production; integrated with the TMS by engineering.</li><li>First author of <a href="https://arxiv.org/abs/2611.15838" rel="noopener">arXiv:2611.15838</a> (nine negotiation architectures); second author of <a href="https://arxiv.org/abs/2611.19118" rel="noopener">arXiv:2611.19118</a>, mentoring its first author.</li></ul>
         </article>
-        <article class="job">
+        <article class="job" data-scene="brain">
           <div class="job-head">
             <h3>Ph.D. Student Researcher: Multi-Agent AI &amp; Medical Imaging</h3>
-            <span class="dates">Jan 2025 &ndash; Present</span>
+            <span class="jr"><span class="dates">Jan 2025 &ndash; Present</span><button class="sk-btn" type="button" aria-haspopup="dialog" aria-controls="sk-phd">Skills</button><dialog class="skdlg" id="sk-phd" aria-label="Skills: Tecnológico de Monterrey"><div class="skin"><div class="skhead"><div><h3>Ph.D. Student Researcher: Multi-Agent AI &amp; Medical Imaging</h3><p class="org">Tecnológico de Monterrey</p></div><button class="skx" type="button" aria-label="Close">&times;</button></div><h4>Medical imaging</h4><ul class="chips"><li>MRI</li><li>fMRI</li><li>DTI</li><li>mammography</li><li>ADNI database</li><li>DICOM</li><li>bias-field correction</li><li>intensity normalization</li><li>denoising</li><li>registration</li><li>skull stripping</li><li>multichannel and multimodal fusion</li><li>segmentation</li></ul><h4>Deep learning</h4><ul class="chips"><li>PyTorch</li><li>Vision Transformers</li><li>ConvNeXt-Transformer</li><li>MedMNIST</li><li>custom architectures</li><li>held-out and external test sets</li><li>baselines</li><li>per-class metrics</li><li>failure analysis</li></ul><h4>Agents</h4><ul class="chips"><li>multi-agent systems</li><li>coordinator and specialist agents</li><li>retrieval-based knowledge grounding</li></ul><h4>Infrastructure</h4><ul class="chips"><li>Azure (VMs)</li><li>patient data under ethics approval</li></ul></div></dialog></span>
           </div>
           <p class="org">Tecnológico de Monterrey <span class="loc">&middot; Nuevo León, Mexico</span></p>
-          <ul><li>Ph.D. thesis: a multi-agent system for Alzheimer&#x27;s prognosis with multimodal inputs, specialist agents with a coordinator, retrieval-based knowledge grounding, and evaluation against baselines. Workloads run on Azure (mainly VMs) with real patient data under ethics approval.</li><li>First author of a new Vision Transformer architecture (DCT patching, spiral tokenization, Gaussian attention bias), designed and implemented in PyTorch (under review), evaluated on MedMNIST tasks with ablations; developed a ConvNeXt-Transformer for mammography report generation with held-out and external test sets (under review, IEEE JBHI).</li><li>Develop AI methods for mammography, MRI, fMRI, and DTI and for Alzheimer&#x27;s diagnosis and prognosis: preprocessing (bias-field and background correction, intensity normalization, denoising, registration, skull stripping), multichannel and multimodal fusion, and segmentation, with DICOM data and metadata; evaluate with held-out and external test sets, per-class metrics, baselines, and failure analysis.</li><li>First author of a subject-centred spherical representation of structural MRI that classifies Alzheimer&#x27;s disease without template registration, compared with affine- and diffeomorphically registered and unregistered volumes on ADNI data (paper in preparation); design custom architectures for complex image processing.</li><li>Advise research teams on medical image analysis methods.</li></ul>
+          <ul class="full"><li>Ph.D. thesis: a multi-agent system for Alzheimer&#x27;s prognosis with multimodal inputs (MRI, fMRI, and cognitive assessments) from the ADNI database, specialist agents with a coordinator, retrieval-based knowledge grounding, and evaluation against baselines. Workloads run on Azure (mainly VMs) with real patient data under ethics approval.</li><li>First author of a new Vision Transformer architecture (DCT patching, spiral tokenization, Gaussian attention bias), designed and implemented in PyTorch (under review), evaluated on MedMNIST tasks with ablations; developed a ConvNeXt-Transformer for mammography report generation with held-out and external test sets (under review, IEEE JBHI).</li><li>Develop AI methods for mammography, MRI, fMRI, and DTI and for Alzheimer&#x27;s diagnosis and prognosis: preprocessing (bias-field and background correction, intensity normalization, denoising, registration, skull stripping), multichannel and multimodal fusion, and segmentation, with DICOM data and metadata; evaluate with held-out and external test sets, per-class metrics, baselines, and failure analysis.</li><li>First author of a subject-centred spherical representation of structural MRI that classifies Alzheimer&#x27;s disease without template registration, compared with affine- and diffeomorphically registered and unregistered volumes on ADNI data (under review); design custom architectures for complex image processing.</li><li>Advise research teams and students on medical image analysis and AI methods, and serve as thesis committee member (sinodal) for three theses (2025-2026) at Universidad de Monterrey and Universidad Autónoma de Zacatecas.</li></ul>
+          <ul class="short"><li>Thesis: multi-agent system for Alzheimer&#x27;s prognosis from MRI, fMRI and cognitive assessments (ADNI).</li><li>First author of a Vision Transformer architecture and of a registration-free spherical MRI representation (both under review); ConvNeXt-Transformer for mammography report generation (under review).</li><li>Advise research teams and students; thesis committee member (sinodal) for three theses.</li></ul>
         </article>
-        <article class="job">
+        <article class="job" data-scene="board">
           <div class="job-head">
             <h3>Adjunct Professor (Profesor de Cátedra)</h3>
-            <span class="dates">Aug 2026 &ndash; Present</span>
+            <span class="jr"><span class="dates">Aug 2026 &ndash; Present</span><button class="sk-btn" type="button" aria-haspopup="dialog" aria-controls="sk-adjunct">Skills</button><dialog class="skdlg" id="sk-adjunct" aria-label="Skills: Tecnológico de Monterrey"><div class="skin"><div class="skhead"><div><h3>Adjunct Professor (Profesor de Cátedra)</h3><p class="org">Tecnológico de Monterrey</p></div><button class="skx" type="button" aria-label="Close">&times;</button></div><h4>Data engineering</h4><ul class="chips"><li>Pandas</li><li>SQLAlchemy</li><li>pgvector</li><li>PyMongo</li><li>Firestore</li><li>PySpark</li><li>data cleaning</li><li>merging and aggregation</li><li>scaling and encoding</li></ul><h4>Statistics</h4><ul class="chips"><li>descriptive statistics</li><li>data visualization</li><li>correlation</li><li>ANOVA</li><li>confidence intervals</li><li>linear, multiple, non-linear and logistic regression</li></ul></div></dialog></span>
           </div>
           <p class="org">Tecnológico de Monterrey <span class="loc">&middot; Nuevo León, Mexico</span></p>
-          <ul><li>Teach Data Engineering (BigQuery, ETL, pgvector) and Statistics for AI.</li></ul>
+          <ul class="full"><li>Teach Data Engineering and Statistics for AI. Data engineering covers Pandas (series, dataframes, dates, indexing, derived columns), data loading and storage (csv, xlsx, json, html; relational databases with SQLAlchemy and pgvector; PyMongo and Firestore), cleaning (imputation, duplicates, outliers), manipulation (concat, merge, join, aggregation, grouping), transformation (scaling, binning, encoding, log and exponential transforms) and big data fundamentals with PySpark.</li><li>Statistics for AI covers descriptive statistics and data visualization, correlation versus cause and effect, model fitting, standard errors, ANOVA and confidence intervals, and simple, multiple, non-linear and logistic regression.</li><li>Teaching approach: common sense comes first, then the AI. Students learn to use AI as a tool with critical thinking, not as the final answer, and to open the &quot;black box&quot; by understanding the fundamentals and why a method works.</li></ul>
+          <ul class="short"><li>Teach Data Engineering and Statistics for AI: common sense first, AI as a tool with critical thinking, and no black boxes.</li></ul>
         </article>
-        <article class="job">
+        <article class="job" data-scene="board">
           <div class="job-head">
             <h3>Samsung Innovation Campus Instructor, AI Courses (two editions)</h3>
-            <span class="dates">Nov 2024 &ndash; Apr 2026</span>
+            <span class="jr"><span class="dates">Nov 2024 &ndash; Apr 2026</span><button class="sk-btn" type="button" aria-haspopup="dialog" aria-controls="sk-samsung">Skills</button><dialog class="skdlg" id="sk-samsung" aria-label="Skills: Universidad de Monterrey (UDEM)"><div class="skin"><div class="skhead"><div><h3>Samsung Innovation Campus Instructor, AI Courses (two editions)</h3><p class="org">Universidad de Monterrey (UDEM)</p></div><button class="skx" type="button" aria-label="Close">&times;</button></div><h4>AI</h4><ul class="chips"><li>applied AI</li><li>machine learning</li><li>deep learning</li><li>RAG</li></ul></div></dialog></span>
           </div>
           <p class="org">Universidad de Monterrey (UDEM) <span class="loc">&middot; Remote</span></p>
-          <ul><li>Taught applied AI, machine learning, and deep learning to cohorts of fewer than 30 students (editions 2024-2025 and 2025-2026), with a public RAG example.</li></ul>
+          <ul class="full"><li>Taught applied AI, machine learning, and deep learning to cohorts of fewer than 30 students (editions 2024-2025 and 2025-2026), with a public RAG example.</li></ul>
+          <ul class="short"><li>Taught applied AI, machine learning and deep learning to cohorts of fewer than 30 students (two editions).</li></ul>
         </article>
-        <article class="job">
+        <article class="job" data-scene="ultrasound">
           <div class="job-head">
             <h3>Research Intern: Ultrasound Image Analysis</h3>
-            <span class="dates">Aug 2023 &ndash; Dec 2024</span>
+            <span class="jr"><span class="dates">Aug 2023 &ndash; Dec 2024</span><button class="sk-btn" type="button" aria-haspopup="dialog" aria-controls="sk-adamson">Skills</button><dialog class="skdlg" id="sk-adamson" aria-label="Skills: Adamson Lab, Dalhousie University"><div class="skin"><div class="skhead"><div><h3>Research Intern: Ultrasound Image Analysis</h3><p class="org">Adamson Lab, Dalhousie University</p></div><button class="skx" type="button" aria-label="Close">&times;</button></div><h4>Ultrasound image analysis</h4><ul class="chips"><li>bone-surface segmentation</li><li>local-phase filtering</li><li>rigid-object filtering</li><li>3D visualization</li><li>DICOM</li><li>surface-error and Dice/IoU metrics</li></ul></div></dialog></span>
           </div>
           <p class="org">Adamson Lab, Dalhousie University <span class="loc">&middot; Nova Scotia, Canada</span></p>
-          <ul><li>Developed ultrasound bone-surface segmentation (local-phase and rigid-object filtering) and 3D visualization of femoral head surfaces for hip arthroscopy, evaluated with surface-error and Dice/IoU metrics on healthy-volunteer data and in a simulated environment; used DICOM data; two peer-reviewed papers (ARTIIS 2024, Mexican Conference on Pattern Recognition 2024).</li></ul>
+          <ul class="full"><li>Developed ultrasound bone-surface segmentation (local-phase and rigid-object filtering) and 3D visualization of femoral head surfaces for hip arthroscopy, evaluated with surface-error and Dice/IoU metrics on healthy-volunteer data and in a simulated environment; used DICOM data; two peer-reviewed papers (ARTIIS 2024, Mexican Conference on Pattern Recognition 2024).</li></ul>
+          <ul class="short"><li>Ultrasound bone-surface segmentation and 3D visualization for hip arthroscopy; two peer-reviewed papers.</li></ul>
         </article>
-        <article class="job">
+        <article class="job" data-scene="formula">
           <div class="job-head">
             <h3>Research Intern: Radiomics</h3>
-            <span class="dates">Aug 2021 &ndash; Aug 2022</span>
+            <span class="jr"><span class="dates">Aug 2021 &ndash; Aug 2022</span><button class="sk-btn" type="button" aria-haspopup="dialog" aria-controls="sk-mife">Skills</button><dialog class="skdlg" id="sk-mife" aria-label="Skills: Universidad de Monterrey (UDEM)"><div class="skin"><div class="skhead"><div><h3>Research Intern: Radiomics</h3><p class="org">Universidad de Monterrey (UDEM)</p></div><button class="skx" type="button" aria-label="Close">&times;</button></div><h4>Radiomics</h4><ul class="chips"><li>radiomics feature extraction</li><li>standardized feature pipelines</li><li>DICOM</li><li>web platform</li></ul></div></dialog></span>
           </div>
           <p class="org">Universidad de Monterrey (UDEM) <span class="loc">&middot; Nuevo León, Mexico</span></p>
-          <ul><li>Developed MIFE, an open web platform for standardized radiomics feature extraction from medical images with DICOM support (Procedia Computer Science, Elsevier, 2023).</li></ul>
+          <ul class="full"><li>Developed MIFE, an open web platform for standardized radiomics feature extraction from medical images with DICOM support (Procedia Computer Science, Elsevier, 2023).</li></ul>
+          <ul class="short"><li>Developed MIFE, an open web platform for standardized radiomics feature extraction (Procedia Computer Science, 2023).</li></ul>
         </article>
-        <article class="job">
+        <article class="job" data-scene="medical">
           <div class="job-head">
             <h3>Collaborator</h3>
-            <span class="dates">Jan 2019 &ndash; Sep 2024</span>
+            <span class="jr"><span class="dates">Jan 2019 &ndash; Sep 2024</span><button class="sk-btn" type="button" aria-haspopup="dialog" aria-controls="sk-ciibi">Skills</button><dialog class="skdlg" id="sk-ciibi" aria-label="Skills: Biomedical and Informatics Research and Innovation Center (CIIBI)"><div class="skin"><div class="skhead"><div><h3>Collaborator</h3><p class="org">Biomedical and Informatics Research and Innovation Center (CIIBI)</p></div><button class="skx" type="button" aria-label="Close">&times;</button></div><h4>Biomedical engineering</h4><ul class="chips"><li>biomedical equipment</li><li>ventilation projects</li><li>IoT-based medical solutions</li></ul></div></dialog></span>
           </div>
           <p class="org">Biomedical and Informatics Research and Innovation Center (CIIBI) <span class="loc">&middot; Zacatecas, Mexico</span></p>
-          <ul><li>Development of biomedical equipment and ventilation projects; national representative in Huawei Seeds For The Future 2020, leading an IoT-based medical solutions team.</li></ul>
+          <ul class="full"><li>Development of biomedical equipment and ventilation projects; national representative in Huawei Seeds For The Future 2020, leading an IoT-based medical solutions team.</li></ul>
+          <ul class="short"><li>Biomedical equipment and ventilation projects; national representative, Huawei Seeds For The Future 2020.</li></ul>
         </article>
-        <article class="job">
+        <article class="job" data-scene="car">
           <div class="job-head">
             <h3>Collaborator</h3>
-            <span class="dates">Feb 2018 &ndash; Apr 2024</span>
+            <span class="jr"><span class="dates">Feb 2018 &ndash; Apr 2024</span><button class="sk-btn" type="button" aria-haspopup="dialog" aria-controls="sk-ciiam">Skills</button><dialog class="skdlg" id="sk-ciiam" aria-label="Skills: Mexican Automotive Research and Innovation Center (CIIAM)"><div class="skin"><div class="skhead"><div><h3>Collaborator</h3><p class="org">Mexican Automotive Research and Innovation Center (CIIAM)</p></div><button class="skx" type="button" aria-label="Close">&times;</button></div><h4>Autonomous systems</h4><ul class="chips"><li>autonomous driving</li><li>space technology competitions</li><li>AutoModelCar</li></ul></div></dialog></span>
           </div>
           <p class="org">Mexican Automotive Research and Innovation Center (CIIAM) <span class="loc">&middot; Zacatecas, Mexico</span></p>
-          <ul><li>Participation and leadership in national autonomous driving and space technology competitions, including 1st National Place in AutoModelCar 2022.</li></ul>
+          <ul class="full"><li>Participation and leadership in national autonomous driving and space technology competitions, including 1st National Place in AutoModelCar 2022.</li></ul>
+          <ul class="short"><li>Autonomous driving and space technology competitions; 1st place, AutoModelCar 2022.</li></ul>
         </article></div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills &amp; technologies</h2>
+    <div class="skillgrid"><div class="skillbox"><h3>Agents &amp; LLMs</h3><ul class="chips"><li>multi-step and multi-agent orchestration</li><li>model routing</li><li>tool/function calling</li><li>MCP</li><li>LangGraph</li><li>LangChain</li><li>LlamaIndex</li><li>OpenAI</li><li>Anthropic/Gemini</li><li>open-source models</li><li>RAG (embeddings, pgvector, FAISS, hybrid search, citations)</li><li>prompt engineering</li><li>fine-tuning (LoRA/QLoRA, vision-language models)</li><li>GitHub Copilot</li><li>Claude Code</li></ul></div><div class="skillbox"><h3>Deep learning</h3><ul class="chips"><li>PyTorch</li><li>TensorFlow</li><li>Keras</li><li>Scikit-learn</li><li>Hugging Face</li><li>Vision Transformers</li><li>ConvNeXt</li><li>diffusion models (as co-author)</li><li>NLP</li><li>OCR and document AI</li></ul></div><div class="skillbox"><h3>ML &amp; statistics</h3><ul class="chips"><li>supervised and unsupervised learning</li><li>optimization</li><li>Bayesian methods</li><li>anomaly detection and monitoring</li><li>model validation and evaluation</li><li>feature engineering</li><li>PyTorch</li><li>TensorFlow</li><li>Scikit-learn</li><li>Pandas</li><li>Jupyter</li><li>Hugging Face</li><li>NLP</li><li>OCR</li><li>document AI</li></ul></div><div class="skillbox"><h3>Evaluation &amp; safety</h3><ul class="chips"><li>golden sets</li><li>regression and release-gating evals</li><li>LLM-as-judge</li><li>reference answers</li><li>grading rubrics</li><li>agent evaluation</li><li>failure analysis</li><li>guardrails</li><li>prompt-injection defenses</li><li>PII redaction</li><li>drift monitoring</li></ul></div><div class="skillbox"><h3>Image analysis</h3><ul class="chips"><li>Python (OpenCV, SimpleITK)</li><li>Fiji/ImageJ</li><li>flat-field correction</li><li>rolling-ball and top-hat background subtraction</li><li>bias-field correction</li><li>normalization</li><li>denoising</li><li>registration</li><li>skull stripping</li><li>multichannel and multimodal fusion (MRI, fMRI, DTI)</li><li>segmentation</li><li>radiomics</li><li>DICOM and image metadata</li><li>MedMNIST</li></ul></div><div class="skillbox"><h3>Backend &amp; cloud</h3><ul class="chips"><li>Python (6+ years)</li><li>FastAPI</li><li>REST APIs</li><li>SQL (BigQuery)</li><li>Docker</li><li>Git</li><li>GCP (primary)</li><li>Azure (VMs, Blob, containers)</li><li>MLflow</li></ul></div></div>
   </section>
 
   <section id="publications">
@@ -119,6 +179,8 @@
   <section id="projects">
     <h2>Selected work</h2>
     <div class="cards"><article class="card"><h3><a href="https://doi.org/10.1016/j.procs.2023.09.017" rel="noopener">MIFE</a></h3><p>Open web platform for standardized radiomics feature extraction from medical images, with DICOM support.</p></article><article class="card"><h3>Multi-agent Alzheimer&#x27;s prognosis</h3><p>Ph.D. thesis: specialist agents with a coordinator, multimodal inputs, and retrieval-based grounding.</p></article><article class="card"><h3><a href="https://arxiv.org/abs/2611.15838" rel="noopener">Negotiation architectures tournament</a></h3><p>Nine negotiation architectures compared in carrier-shipper matching markets (first author).</p></article></div>
+    <h3 class="sub">Open-source research code</h3>
+    <div class="cards feature"><article class="card media"><div class="thumb"><img src="img/spherical-toolkit.jpg" alt="Screenshot of the spherical-ray MRI research toolkit running on the MNI152 template" loading="lazy"></div><div class="body"><p class="tagline"><span class="tag">Medical imaging</span>Tamez Research Group</p><h3>spherical-ray-mri-ad</h3><p>Registration-free spherical ray representation of brain MRI for Alzheimer&#x27;s disease classification, with a local web app and CLI research toolkit that I designed. Manuscript under review.</p><div class="links"><a class="pill" href="https://github.com/Tamez-Research-Group/spherical-ray-mri-ad" rel="noopener">Code</a><a class="pill" href="https://doi.org/10.5281/zenodo.24490319" rel="noopener">DOI</a></div></div></article><article class="card media"><div class="thumb contain"><img src="img/foveated-overview.svg" alt="Pipeline diagram: spiral token order, learned-DCT patch embedding and Gaussian attention bias" loading="lazy"></div><div class="body"><p class="tagline"><span class="tag">Medical imaging</span>Tamez Research Group</p><h3>FoveatedSpectral-ViT</h3><p>Factorial study of spatial and spectral priors (spiral token order, learned-DCT embedding, Gaussian foveal attention bias) in compact Vision Transformers across 12 MedMNIST datasets. Manuscript under review.</p><div class="links"><a class="pill" href="https://github.com/Tamez-Research-Group/FoveatedSpectral-ViT" rel="noopener">Code</a><a class="pill" href="https://huggingface.co/lalodeavilaarm/spiral-vit-medmnist-ablation" rel="noopener">Weights</a></div></div></article><article class="card media"><div class="thumb art" aria-hidden="true"><span>Mammography report generation</span></div><div class="body"><p class="tagline"><span class="tag">Medical imaging</span>Tamez Research Group</p><h3>convnext-transformer-mammo-report</h3><p>Generates mammography report conclusions (BI-RADS category and recommendation) from the four screening views, with a ConvNeXt image encoder and a Transformer encoder-decoder. Manuscript under review.</p><div class="links"><a class="pill" href="https://github.com/Tamez-Research-Group/convnext-transformer-mammo-report" rel="noopener">Code</a><a class="pill" href="https://huggingface.co/lalodeavilaarm/convnext-transformer-mammo-report" rel="noopener">Weights</a></div></div></article><article class="card media"><div class="thumb"><img src="img/wehaveadeal.jpg" alt="Live dashboard of nine bilateral freight-rate negotiations" loading="lazy"></div><div class="body"><p class="tagline"><span class="tag">Agents</span>AILabFr8tech</p><h3>wehaveadeal</h3><p>Open research toolkit for bilateral freight-rate negotiation, with nine reference agent architectures, a local dashboard and the data behind the tournament paper. I designed the toolkit.</p><div class="links"><a class="pill" href="https://github.com/AILabFr8tech/wehaveadeal" rel="noopener">Code</a><a class="pill" href="https://doi.org/10.5281/zenodo.24122037" rel="noopener">DOI</a><a class="pill" href="https://arxiv.org/abs/2611.15838" rel="noopener">Paper</a></div></div></article><article class="card media"><div class="thumb art" aria-hidden="true"><span>Spanish voice agents</span></div><div class="body"><p class="tagline"><span class="tag">Agents</span>AILabFr8tech</p><h3>voice-negotiation-agents</h3><p>Latency, speech recognition and turn-taking in voice agents for Spanish phone negotiation: Pipecat vs LiveKit vs GPT-Live, measured externally. I mentored the trainee who is first author.</p><div class="links"><a class="pill" href="https://github.com/AILabFr8tech/voice-negotiation-agents" rel="noopener">Code</a><a class="pill" href="https://arxiv.org/abs/2611.19118" rel="noopener">Paper</a></div></div></article></div>
     <h3 class="sub">Recent repositories</h3>
     <div id="repos" class="cards" data-user="LalodeAvila369"><p class="muted">Loading from GitHub&hellip;</p></div>
   </section>
@@ -131,6 +193,12 @@
   <section id="awards">
     <h2>Awards</h2>
     <ul class="plain"><li><strong>2022 State Youth Award in Science and Technology</strong> <span class="org">Government of Zacatecas</span><br><span class="note">Highest youth recognition of the state, for a sustained research trajectory with emphasis on AI in healthcare.</span></li><li><strong>Best Thesis in the Engineering Area (award and medal)</strong> <span class="org">Universidad Autónoma de Zacatecas</span><br><span class="note">2nd Institutional Thesis Competition. Thesis: web tool for standardized radiomic feature extraction (MIFE).</span></li><li><strong>2024 Municipal Youth Award</strong> <span class="org">City Council of Guadalupe, Zacatecas</span><br><span class="note">Academic excellence and social commitment through medical technology projects and youth science training.</span></li><li><strong>1st National Place, AutoModelCar</strong> <span class="org">Mexican Robotics Tournament 2022</span></li><li><strong>2nd National Place, ActInSpace 2022</strong> <span class="org">International aerospace innovation competition</span><br><span class="note">Astronaut medical monitoring systems.</span></li><li><strong>National Representative, Huawei Seeds For The Future 2020</strong> <span class="org">Huawei</span><br><span class="note">Leader of the national team developing IoT-based medical solutions.</span></li></ul>
+  </section>
+
+  <section id="thesis">
+    <h2>Thesis committees</h2>
+    <p class="muted">Thesis committee member (sinodal).</p>
+    <ul class="plain"><li><strong>Predicción de Progreso de Deterioro Cognitivo Leve a Alzheimer a Partir de Resonancia Magnética</strong><br><span class="note">Predicting progression from mild cognitive impairment to Alzheimer&#x27;s disease from MRI</span><br><span class="org">Universidad Autónoma de Zacatecas &middot; Nov 2026</span></li><li><strong>Diagnóstico y Generación Automatizada de Reportes Clínicos de Enfermedades Torácicas Mediante Inteligencia Artificial</strong><br><span class="note">AI-based diagnosis and automated clinical report generation for thoracic diseases</span><br><span class="org">Universidad de Monterrey &middot; Dec 2025</span></li><li><strong>Validación de lavado de manos mediante reconstrucción vectorial y redes neuronales convolucionales</strong><br><span class="note">Handwashing validation using vector reconstruction and convolutional neural networks</span><br><span class="org">Universidad de Monterrey &middot; Dec 2025</span></li></ul>
   </section>
 
   <section id="contact" class="band">

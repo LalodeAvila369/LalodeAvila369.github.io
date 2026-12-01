@@ -13,6 +13,7 @@ Usage
 """
 import html
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -89,6 +90,8 @@ def select_bullets(entry, profile_key, profile):
     tags = profile["bullet_tags"]
     scored = []
     for i, b in enumerate(entry["bullets"]):
+        if b.get("site_only"):
+            continue
         only = b.get("profile_only")
         if only is not None and profile_key not in only:
             continue
@@ -98,7 +101,7 @@ def select_bullets(entry, profile_key, profile):
     scored.sort(key=lambda x: x[:3])
     chosen = scored[:limit]
     chosen.sort(key=lambda x: x[2])  # keep original reading order
-    return [c[3]["text"] for c in chosen]
+    return [c[3].get("pdf_text", c[3]["text"]) for c in chosen]
 
 
 # ───────────────────────── LaTeX resume ─────────────────────────
@@ -227,6 +230,43 @@ def pub_link(pub):
     return ""
 
 
+SCENE_SVGS = """
+<svg class="sc sc-truck" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <g class="road"><path d="M2 10h5M0 14h6M3 18h4" opacity=".55"/></g>
+  <path d="M9 9h12v11H9zM21 13h4l3 3.5V20h-7z"/>
+  <circle cx="13" cy="21.5" r="2.4" fill="var(--bg)"/><circle cx="24" cy="21.5" r="2.4" fill="var(--bg)"/>
+  <path class="spoke" d="M13 19.6v3.8" stroke-width="1.2"/><path class="spoke" d="M24 19.6v3.8" stroke-width="1.2"/>
+</svg>
+<svg class="sc sc-brain" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M16 6.5c-2.6-1.7-6.300-.3-6.600 2.800-2.200.5-3.400 3-2.300 5 .1.200.2.300.3.500-1.300 1.500-.8 4 1 4.900.4 2.300 2.800 3.400 4.800 2.700.7.400 1.900.7 2.800.4"/>
+  <path d="M16 6.500c2.600-1.700 6.300-.3 6.600 2.800 2.200.5 3.400 3 2.300 5-.1.200-.2.300-.3.500 1.300 1.500.8 4-1 4.900-.4 2.300-2.800 3.400-4.800 2.700-.7.400-1.900.7-2.800.4"/>
+  <path d="M16 6.500v19.500" opacity=".5"/>
+  <path class="scan" d="M6 8h20" stroke-width="1.8"/>
+</svg>
+<svg class="sc sc-board" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="5" y="7" width="22" height="15" rx="2"/><path d="M2.500 25.500h27"/>
+  <path class="ln l1" d="M9 12h8"/><path class="ln l2" d="M12 15.500h9"/><path class="ln l3" d="M9 19h6"/>
+  <path class="cursor" d="M18.500 18h1.800" stroke-width="2"/>
+</svg>
+<svg class="sc sc-car" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path class="wave w1" d="M11.5 9.5a6.5 6.5 0 0 1 9 0"/><path class="wave w2" d="M9 6.5a10.5 10.5 0 0 1 14 0"/>
+  <path d="M7 22v-5l2.5-5.5h13L25 17v5z"/><circle cx="11.5" cy="23" r="2.2" fill="var(--bg)"/><circle cx="20.5" cy="23" r="2.2" fill="var(--bg)"/>
+</svg>
+<svg class="sc sc-medical" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M16 27C7 20 4 15.5 4 11.5A6 6 0 0 1 16 9a6 6 0 0 1 12 2.5C28 15.5 25 20 16 27z"/>
+  <path class="ecg" pathLength="100" d="M7 16h4l2-4 3 7 2.5-6 1.5 3h5"/>
+</svg>
+<svg class="sc sc-ultrasound" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="11" y="3" width="10" height="5" rx="2"/><path d="M16 8L5 26a22 22 0 0 0 22 0z" opacity=".8"/>
+  <path class="uw u1" d="M10.5 17.5q5.5 4 11 0"/><path class="uw u2" d="M8.5 21.5q7.5 5 15 0"/>
+</svg>
+<svg class="sc sc-formula" viewBox="0 0 32 32" fill="currentColor" stroke="none" font-family="'Source Serif 4',Georgia,serif" text-anchor="middle">
+  <text class="f f1" x="16" y="23" font-size="20">&#931;</text>
+  <text class="f f2" x="16" y="24" font-size="22">&#8747;</text>
+  <text class="f f3" x="16" y="22" font-size="15">&#963;&#178;</text>
+</svg>"""
+
+
 def render_site(cv, pdfs):
     p = cv["profile"]
     arxiv_titles = load_json(DATA / "arxiv_titles.json", {})
@@ -238,14 +278,24 @@ def render_site(cv, pdfs):
         # the site shows the full story: generic bullets, plus every PhD bullet (imaging focus)
         show = [b for b in e["bullets"] if b.get("profile_only") is None or e["id"] == "phd"]
         lis = "".join(f"<li>{html_rich(b['text'])}</li>" for b in show)
+        slis = "".join(f"<li>{html_rich(t)}</li>" for t in e.get("short", [])) or lis
+        sk_groups = "".join(
+            f'<h4>{html.escape(g["group"])}</h4><ul class="chips">' + "".join(f"<li>{html.escape(i)}</li>" for i in g["items"]) + "</ul>"
+            for g in e.get("skillset", []))
+        dlg_id = f'sk-{e["id"]}'
+        btn = (f'<button class="sk-btn" type="button" aria-haspopup="dialog" aria-controls="{dlg_id}">Skills</button>'
+               f'<dialog class="skdlg" id="{dlg_id}" aria-label="Skills: {html.escape(e["org"])}"><div class="skin">'
+               f'<div class="skhead"><div><h3>{html.escape(e["role"])}</h3><p class="org">{html.escape(e["org"])}</p></div>'
+               f'<button class="skx" type="button" aria-label="Close">&times;</button></div>{sk_groups}</div></dialog>') if sk_groups else ""
         exp_html.append(f"""
-        <article class="job">
+        <article class="job" data-scene="{e.get('scene', 'brain')}">
           <div class="job-head">
             <h3>{html.escape(e['role'])}</h3>
-            <span class="dates">{fmt_date(e['start'])} &ndash; {fmt_date(e['end'])}</span>
+            <span class="jr"><span class="dates">{fmt_date(e['start'])} &ndash; {fmt_date(e['end'])}</span>{btn}</span>
           </div>
           <p class="org">{html.escape(e['org'])} <span class="loc">&middot; {html.escape(e['location'])}</span></p>
-          <ul>{lis}</ul>
+          <ul class="full">{lis}</ul>
+          <ul class="short">{slis}</ul>
         </article>""")
 
     # publications
@@ -282,12 +332,58 @@ def render_site(cv, pdfs):
     projects = "".join(
         f'<article class="card"><h3>{linked(x["title"], x["url"])}</h3><p>{html.escape(x["text"])}</p></article>'
         for x in cv["projects"])
+    def os_card(x):
+        if x.get("image"):
+            fit = " contain" if x.get("image_fit") == "contain" else ""
+            media = (f'<div class="thumb{fit}"><img src="{html.escape(x["image"])}" alt="{html.escape(x.get("image_alt", ""))}" '
+                     f'loading="lazy"></div>')
+        else:
+            media = f'<div class="thumb art" aria-hidden="true"><span>{html.escape(x.get("visual", x["title"]))}</span></div>'
+        links = "".join(f'<a class="pill" href="{html.escape(l["url"])}" rel="noopener">{html.escape(l["label"])}</a>' for l in x["links"])
+        return (f'<article class="card media">{media}<div class="body">'
+                f'<p class="tagline"><span class="tag">{html.escape(x.get("tag", ""))}</span>{html.escape(x["org"])}</p>'
+                f'<h3>{html.escape(x["title"])}</h3><p>{html.escape(x["text"])}</p>'
+                f'<div class="links">{links}</div></div></article>')
+    open_source = "".join(os_card(x) for x in cv.get("open_source", []))
+    photo = (f'<figure class="portrait"><img src="{html.escape(p["photo"])}" alt="{html.escape(p.get("photo_alt", ""))}" '
+             f'width="800" height="692"></figure>') if p.get("photo") else ""
+    def split_items(text):
+        out, cur, depth = [], "", 0
+        for ch in text:
+            depth += (ch == "(") - (ch == ")")
+            if ch in ",;" and depth == 0:
+                out.append(cur.strip()); cur = ""
+            else:
+                cur += ch
+        out.append(cur.strip())
+        return [o for o in out if o]
+    skill_cards = "".join(
+        f'<div class="skillbox"><h3>{html.escape(cv["skills"][g]["label"])}</h3><ul class="chips">'
+        + "".join(f"<li>{html.escape(i)}</li>" for i in split_items(cv["skills"][g]["items"])) + "</ul></div>"
+        for g in ("agents", "dl", "ml", "eval", "imaging", "backend"))
+    theses = "".join(
+        f'<li><strong>{html.escape(t["title"])}</strong><br><span class="note">{html.escape(t["en"])}</span><br>'
+        f'<span class="org">{html.escape(t["org"])} &middot; {fmt_date(t["date"])}</span></li>'
+        for t in cv.get("thesis_committees", []))
+    opts = []
+    keys = [k for k in ("imaging", "genai", "datasci") if k in pdfs or k in cv["profiles"]]
+    for n, k in enumerate(keys):
+        ang = math.radians(90 + n * 35)           # desktop: fan opens down and to the left
+        mang = math.radians(90 - n * 35)          # phone: fan opens down and to the right
+        r = 138
+        opts.append(
+            f'<a class="dlopt" href="cv/{k}.pdf" download style="--x:{r*math.cos(ang):.0f}px;--y:{r*math.sin(ang):.0f}px;'
+            f'--mx:{r*math.cos(mang):.0f}px;--my:{r*math.sin(mang):.0f}px;--i:{n}" '
+            f'aria-label="Download CV: {html.escape(cv["profiles"][k]["label"])}"><span>{html.escape(cv["profiles"][k]["label"])}</span></a>')
+    dl_menu = ('<div class="dlmenu" id="dlmenu"><button class="btn dl" type="button" aria-expanded="false" aria-haspopup="true" '
+               'aria-controls="dlmenu-opts">Download CV</button><div id="dlmenu-opts">' + "".join(opts) + '</div></div>')
     cv_buttons = "".join(
         f'<a class="btn ghost" href="cv/{k}.pdf">CV &middot; {html.escape(cv["profiles"][k]["label"])}</a>' for k in pdfs)
 
     page = f"""<!doctype html>
 <html lang="en">
 <head>
+<script>document.documentElement.classList.add("js")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(p['name'])}</title>
@@ -305,16 +401,19 @@ def render_site(cv, pdfs):
 
 <main id="top" class="wrap">
   <section class="hero">
-    <p class="kicker">{html.escape(p['title'])} &middot; Ph.D. candidate</p>
-    <h1>{html.escape(p['name'])}</h1>
-    <p class="lead">{html.escape(p['tagline'])}</p>
-    <div class="actions">
-      <a class="btn" href="{p['links']['scholar']}" rel="noopener">Google Scholar</a>
-      <a class="btn ghost" href="{p['links']['github']}" rel="noopener">GitHub</a>
-      <a class="btn ghost" href="{p['links']['linkedin']}" rel="noopener">LinkedIn</a>
-      <a class="btn ghost" href="mailto:{p['email']}">Email</a>
+    <div class="hero-text">
+      <p class="kicker">{html.escape(p['title'])} &middot; Ph.D. candidate</p>
+      <h1>{html.escape(p['name'])}</h1>
+      <p class="lead">{html.escape(p['tagline'])}</p>
+      <div class="actions">
+        <a class="btn" href="{p['links']['scholar']}" rel="noopener">Google Scholar</a>
+        <a class="btn ghost" href="{p['links']['github']}" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="{p['links']['linkedin']}" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="mailto:{p['email']}">Email</a>
+      </div>
+      <div class="actions cvs">{cv_buttons}</div>
     </div>
-    <div class="actions cvs">{cv_buttons}</div>
+    {photo}
   </section>
 
   <section class="band" aria-label="Research interests">
@@ -323,8 +422,22 @@ def render_site(cv, pdfs):
   </section>
 
   <section id="experience">
-    <h2>Experience</h2>
-    <div class="timeline">{''.join(exp_html)}</div>
+    <div class="exp-head">
+      <h2>Experience</h2>
+      <div class="modebar">
+        <div class="seg" role="group" aria-label="Level of detail">
+          <button type="button" data-mode="full" aria-pressed="true">Full description</button>
+          <button type="button" data-mode="short" aria-pressed="false">Short version</button>
+        </div>
+        {dl_menu}
+      </div>
+    </div>
+    <div class="timeline" id="timeline"><span class="track" aria-hidden="true"></span><div class="badge" data-scene="truck" aria-hidden="true">{SCENE_SVGS}</div>{''.join(exp_html)}</div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills &amp; technologies</h2>
+    <div class="skillgrid">{skill_cards}</div>
   </section>
 
   <section id="publications">
@@ -342,6 +455,8 @@ def render_site(cv, pdfs):
   <section id="projects">
     <h2>Selected work</h2>
     <div class="cards">{projects}</div>
+    <h3 class="sub">Open-source research code</h3>
+    <div class="cards feature">{open_source}</div>
     <h3 class="sub">Recent repositories</h3>
     <div id="repos" class="cards" data-user="{p['github_user']}"><p class="muted">Loading from GitHub&hellip;</p></div>
   </section>
@@ -354,6 +469,12 @@ def render_site(cv, pdfs):
   <section id="awards">
     <h2>Awards</h2>
     <ul class="plain">{awards}</ul>
+  </section>
+
+  <section id="thesis">
+    <h2>Thesis committees</h2>
+    <p class="muted">Thesis committee member (sinodal).</p>
+    <ul class="plain">{theses}</ul>
   </section>
 
   <section id="contact" class="band">
@@ -386,7 +507,7 @@ def main():
                 pdfs[key] = existing
             continue
         pdf, pages = compile_pdf(tex)
-        print(f"{key}: {pages} page(s)")
+        print(f"{key}: {pages} page(s)" + ("" if pages == 1 else "   <-- WARNING: must be exactly 1 page, trim bullets or skills"))
         shutil.copy(pdf, DOCS / "cv" / f"{key}.pdf")
         pdfs[key] = DOCS / "cv" / f"{key}.pdf"
     render_site(cv, pdfs)
