@@ -823,6 +823,21 @@
       "tag": "Medical imaging"
     },
     {
+      "title": "MonogeNET",
+      "org": "Personal project",
+      "text": "Learnable monogenic-signal layers for PyTorch (log-Gabor filters, Riesz transform, phase symmetry, asymmetry and congruency) as a CNN front end or as replacements for convolutions, for contrast-invariant features in ultrasound and OCT. Early development; MedMNIST+ benchmarks planned.",
+      "links": [
+        {
+          "label": "Code",
+          "url": "https://github.com/LalodeAvila369/MonogeNET"
+        }
+      ],
+      "image": "img/monogenet-architecture.png",
+      "image_alt": "MonogeNet architecture: a learnable monogenic front end feeding a ResNet-18, and a PhaseCNN built from phase blocks",
+      "image_fit": "contain",
+      "tag": "Medical imaging"
+    },
+    {
       "title": "convnext-transformer-mammo-report",
       "org": "Tamez Research Group",
       "text": "Generates mammography report conclusions (BI-RADS category and recommendation) from the four screening views, with a ConvNeXt image encoder and a Transformer encoder-decoder. Manuscript under review.",
