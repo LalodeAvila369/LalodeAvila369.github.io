@@ -10,11 +10,25 @@ scripts/update.py (weekly) -> pending_publications.json, repos.json, arxiv_title
 
 ## First-time setup (about 10 minutes)
 
-1. Use the **public** repository `https://github.com/LalodeAvila369/LalodeAvila369.github.io` (site: `https://lalodeavila369.github.io`).
+1. Use the **public** repository `https://github.com/LalodeAvila369/LalodeAvila369.github.io` (site: `https://edeavilalab.com`; the old `https://lalodeavila369.github.io` address redirects to it). The domain is set in `docs/CNAME`; its DNS lives at GoDaddy (see "Custom domain" below).
 2. Push the contents of this folder to its `main` branch (keep the `.github` folder).
 3. In the repository: **Settings > Pages > Build and deployment > Source: GitHub Actions**.
 4. Open the **Actions** tab, choose "Build and deploy site", click **Run workflow**. In a few minutes the site is live, with the PDFs.
 5. Optional: in **Settings > Secrets and variables > Actions > Variables** add `CONTACT_EMAIL` so the OpenAlex API can identify you. It is not stored in the repo.
+
+## Custom domain (edeavilalab.com, bought at GoDaddy)
+
+DNS records at GoDaddy (DNS > Manage records):
+
+| Type | Name | Value |
+|---|---|---|
+| A | @ | 185.199.108.153 |
+| A | @ | 185.199.109.153 |
+| A | @ | 185.199.110.153 |
+| A | @ | 185.199.111.153 |
+| CNAME | www | lalodeavila369.github.io |
+
+Delete GoDaddy's default "parked" `A` record and any forwarding for `@` first. Then in the repo: **Settings > Pages > Custom domain**, enter `edeavilalab.com`, and tick **Enforce HTTPS** once it appears.
 
 ## How updates work
 
