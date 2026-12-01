@@ -19,7 +19,9 @@
       "Multimodal and generative models for radiology",
       "Multi-agent systems and AI evaluation",
       "Deep learning for clinical decision support"
-    ]
+    ],
+    "photo": "img/eduardo.jpg",
+    "photo_alt": "Portrait of Eduardo de Avila Armenta"
   },
   "profiles": {
     "imaging": {
@@ -47,14 +49,12 @@
       "skill_groups": [
         "imaging",
         "dl",
-        "eval",
-        "agents",
-        "cloud"
+        "eval"
       ],
       "show_courses": false
     },
     "genai": {
-      "label": "GenAI / LLM engineering",
+      "label": "AI Research / R&D",
       "headline": "AI Engineer | GenAI & LLM Agents | RAG | Machine Learning & Deep Learning",
       "location_line": "Nuevo León, Mexico",
       "summary": "AI engineer (Ph.D. candidate) with 2+ years taking GenAI, agents, and document-AI solutions to production, plus 6+ years of Python. Builds RAG, LLM-API integrations, multi-agent workflows (LangGraph, MCP), and deep learning models in PyTorch; tests them with golden-set and LLM-as-judge evaluation and keeps them stable in production. Daily user of AI-assisted development (GitHub Copilot, Claude Code). Healthcare AI researcher; English (C1).",
@@ -135,7 +135,7 @@
       "end": null,
       "bullets": [
         {
-          "text": "Design, build, and operate GenAI solutions in production, integrating LLM APIs (OpenAI, Anthropic/Gemini) and open-source models: RAG question answering (chunking, embeddings, hybrid search, cited answers; pgvector, FAISS), structured extraction, prompt engineering, and multi-agent workflows in LangGraph (supervisor and specialist agents, tools, human-in-the-loop steps) with MCP tool servers and model routing.",
+          "text": "Design, build, and operate GenAI solutions in production: RAG question answering with cited answers, structured extraction, prompt engineering, and multi-agent workflows with tools, human-in-the-loop steps, and model routing.",
           "tags": [
             "genai",
             "agents"
@@ -150,13 +150,13 @@
           ]
         },
         {
-          "text": "Choose the simplest approach that works (classic ML or heuristics vs. LLMs and agents); built from scratch a graph-based carrier recommendation engine, benchmarked against the previous rule-based engine in offline evaluation and A/B tests.",
+          "text": "Choose the simplest approach that works (classic ML or heuristics vs. LLMs and agents). For [Zayren.ai](https://zayren.ai), the AI Lab's freight platform for the US-Mexico corridor, built the graph-based carrier recommendation engine from scratch (benchmarked against the previous rule-based engine in offline evaluation and A/B tests) and worked on the AI pricing tool: data ingestion, preprocessing, modeling, evaluation, and maintenance.",
           "tags": [
             "ml"
           ]
         },
         {
-          "text": "Built a production document-OCR and extraction pipeline (OCR engines, cloud document AI, layout models, LLM/VLM extraction; roughly 90%+ accuracy on thousands of documents) and took it to production; the engineering team integrated it with the TMS.",
+          "text": "Built a document-OCR and extraction pipeline (OCR, layout models, LLM/VLM extraction; roughly 90%+ accuracy on thousands of documents); it is in QA and already used in production, and the engineering team integrated it with the TMS.",
           "tags": [
             "ocr",
             "ml",
@@ -181,7 +181,7 @@
           ]
         },
         {
-          "text": "Built a production OCR and extraction pipeline for noisy scanned and phone-photographed documents (roughly 90%+ accuracy on thousands of documents) and a graph-based recommendation engine benchmarked in offline evaluation and A/B tests.",
+          "text": "Built an OCR and extraction pipeline for noisy scanned and phone-photographed documents (roughly 90%+ accuracy on thousands of documents; in QA and already used in production) and a graph-based recommendation engine benchmarked in offline evaluation and A/B tests.",
           "tags": [
             "ocr",
             "imaging"
@@ -190,6 +190,84 @@
             "imaging"
           ]
         }
+      ],
+      "scene": "truck",
+      "skillset": [
+        {
+          "group": "GenAI & agents",
+          "items": [
+            "LLM APIs (OpenAI, Anthropic/Gemini)",
+            "open-source models",
+            "RAG",
+            "chunking",
+            "embeddings",
+            "hybrid search",
+            "pgvector",
+            "FAISS",
+            "structured extraction",
+            "prompt engineering",
+            "LangGraph",
+            "supervisor and specialist agents",
+            "tool calling",
+            "MCP tool servers",
+            "model routing",
+            "human-in-the-loop steps"
+          ]
+        },
+        {
+          "group": "Evaluation & safety",
+          "items": [
+            "golden datasets",
+            "regression tests",
+            "release-gating evals",
+            "LLM-as-judge",
+            "human review",
+            "failure analysis",
+            "quality and drift monitoring",
+            "cost and latency dashboards",
+            "guardrails",
+            "PII redaction",
+            "tool-output validation",
+            "prompt-injection defenses"
+          ]
+        },
+        {
+          "group": "Document AI",
+          "items": [
+            "OCR engines",
+            "cloud document AI",
+            "layout models",
+            "LLM/VLM extraction"
+          ]
+        },
+        {
+          "group": "ML & data (Zayren.ai)",
+          "items": [
+            "graph-based recommendation",
+            "offline evaluation",
+            "A/B testing",
+            "data ingestion",
+            "preprocessing pipelines",
+            "predictive modeling",
+            "model maintenance"
+          ]
+        },
+        {
+          "group": "Backend & cloud",
+          "items": [
+            "Python",
+            "FastAPI",
+            "Docker",
+            "GCP",
+            "SQL (BigQuery)"
+          ]
+        }
+      ],
+      "short": [
+        "Build and operate production GenAI: RAG, structured extraction and multi-agent workflows, with evaluation and guardrails.",
+        "Zayren.ai: built the graph-based carrier recommender from scratch (A/B tested against the rule-based engine) and worked on the AI freight pricing tool: data ingestion, preprocessing, modeling, evaluation, maintenance.",
+        "Document-OCR and extraction pipeline (roughly 90%+ accuracy), in QA and already used in production; integrated with the TMS by engineering.",
+        "First author of [arXiv:2611.15838](https://arxiv.org/abs/2611.15838) (nine negotiation architectures); second author of [arXiv:2611.19118](https://arxiv.org/abs/2611.19118), mentoring its first author."
       ]
     },
     {
@@ -201,7 +279,7 @@
       "end": null,
       "bullets": [
         {
-          "text": "Ph.D. thesis: a multi-agent system for Alzheimer's prognosis with multimodal inputs, specialist agents with a coordinator, retrieval-based knowledge grounding, and evaluation against baselines. Workloads run on Azure (mainly VMs) with real patient data under ethics approval.",
+          "text": "Ph.D. thesis: a multi-agent system for Alzheimer's prognosis with multimodal inputs (MRI, fMRI, and cognitive assessments) from the ADNI database, specialist agents with a coordinator, retrieval-based knowledge grounding, and evaluation against baselines. Workloads run on Azure (mainly VMs) with real patient data under ethics approval.",
           "tags": [
             "research",
             "imaging",
@@ -226,7 +304,7 @@
           ]
         },
         {
-          "text": "First author of a subject-centred spherical representation of structural MRI that classifies Alzheimer's disease without template registration, compared with affine- and diffeomorphically registered and unregistered volumes on ADNI data (paper in preparation); design custom architectures for complex image processing.",
+          "text": "First author of a subject-centred spherical representation of structural MRI that classifies Alzheimer's disease without template registration, compared with affine- and diffeomorphically registered and unregistered volumes on ADNI data (under review); design custom architectures for complex image processing.",
           "tags": [
             "imaging"
           ],
@@ -235,7 +313,7 @@
           ]
         },
         {
-          "text": "Advise research teams on medical image analysis methods.",
+          "text": "Advise research teams and students on medical image analysis and AI methods, and serve as thesis committee member (sinodal) for three theses (2025-2026) at Universidad de Monterrey and Universidad Autónoma de Zacatecas.",
           "tags": [
             "imaging"
           ],
@@ -243,6 +321,61 @@
             "imaging"
           ]
         }
+      ],
+      "scene": "brain",
+      "skillset": [
+        {
+          "group": "Medical imaging",
+          "items": [
+            "MRI",
+            "fMRI",
+            "DTI",
+            "mammography",
+            "ADNI database",
+            "DICOM",
+            "bias-field correction",
+            "intensity normalization",
+            "denoising",
+            "registration",
+            "skull stripping",
+            "multichannel and multimodal fusion",
+            "segmentation"
+          ]
+        },
+        {
+          "group": "Deep learning",
+          "items": [
+            "PyTorch",
+            "Vision Transformers",
+            "ConvNeXt-Transformer",
+            "MedMNIST",
+            "custom architectures",
+            "held-out and external test sets",
+            "baselines",
+            "per-class metrics",
+            "failure analysis"
+          ]
+        },
+        {
+          "group": "Agents",
+          "items": [
+            "multi-agent systems",
+            "coordinator and specialist agents",
+            "retrieval-based knowledge grounding"
+          ]
+        },
+        {
+          "group": "Infrastructure",
+          "items": [
+            "Azure (VMs)",
+            "patient data under ethics approval"
+          ]
+        }
+      ],
+      "short": [
+        "Thesis: multi-agent system for Alzheimer's prognosis from MRI, fMRI and cognitive assessments (ADNI).",
+        "First author of a Vision Transformer architecture and of a registration-free spherical MRI representation (both under review); ConvNeXt-Transformer for mammography report generation (under review).",
+        "Advise research teams and students; thesis committee member (sinodal) for three theses."
       ]
     },
     {
@@ -254,11 +387,55 @@
       "end": null,
       "bullets": [
         {
-          "text": "Teach Data Engineering (BigQuery, ETL, pgvector) and Statistics for AI.",
+          "text": "Teach Data Engineering and Statistics for AI. Data engineering covers Pandas (series, dataframes, dates, indexing, derived columns), data loading and storage (csv, xlsx, json, html; relational databases with SQLAlchemy and pgvector; PyMongo and Firestore), cleaning (imputation, duplicates, outliers), manipulation (concat, merge, join, aggregation, grouping), transformation (scaling, binning, encoding, log and exponential transforms) and big data fundamentals with PySpark.",
+          "tags": [
+            "teaching"
+          ],
+          "pdf_text": "Teach Data Engineering and Statistics for AI (common sense first, AI as a tool used with critical thinking)."
+        },
+        {
+          "text": "Statistics for AI covers descriptive statistics and data visualization, correlation versus cause and effect, model fitting, standard errors, ANOVA and confidence intervals, and simple, multiple, non-linear and logistic regression.",
+          "tags": [
+            "teaching"
+          ]
+        },
+        {
+          "text": "Teaching approach: common sense comes first, then the AI. Students learn to use AI as a tool with critical thinking, not as the final answer, and to open the \"black box\" by understanding the fundamentals and why a method works.",
           "tags": [
             "teaching"
           ]
         }
+      ],
+      "scene": "board",
+      "skillset": [
+        {
+          "group": "Data engineering",
+          "items": [
+            "Pandas",
+            "SQLAlchemy",
+            "pgvector",
+            "PyMongo",
+            "Firestore",
+            "PySpark",
+            "data cleaning",
+            "merging and aggregation",
+            "scaling and encoding"
+          ]
+        },
+        {
+          "group": "Statistics",
+          "items": [
+            "descriptive statistics",
+            "data visualization",
+            "correlation",
+            "ANOVA",
+            "confidence intervals",
+            "linear, multiple, non-linear and logistic regression"
+          ]
+        }
+      ],
+      "short": [
+        "Teach Data Engineering and Statistics for AI: common sense first, AI as a tool with critical thinking, and no black boxes."
       ]
     },
     {
@@ -275,6 +452,21 @@
             "teaching"
           ]
         }
+      ],
+      "scene": "board",
+      "skillset": [
+        {
+          "group": "AI",
+          "items": [
+            "applied AI",
+            "machine learning",
+            "deep learning",
+            "RAG"
+          ]
+        }
+      ],
+      "short": [
+        "Taught applied AI, machine learning and deep learning to cohorts of fewer than 30 students (two editions)."
       ]
     },
     {
@@ -292,6 +484,23 @@
             "research"
           ]
         }
+      ],
+      "scene": "ultrasound",
+      "skillset": [
+        {
+          "group": "Ultrasound image analysis",
+          "items": [
+            "bone-surface segmentation",
+            "local-phase filtering",
+            "rigid-object filtering",
+            "3D visualization",
+            "DICOM",
+            "surface-error and Dice/IoU metrics"
+          ]
+        }
+      ],
+      "short": [
+        "Ultrasound bone-surface segmentation and 3D visualization for hip arthroscopy; two peer-reviewed papers."
       ]
     },
     {
@@ -309,6 +518,21 @@
             "research"
           ]
         }
+      ],
+      "scene": "formula",
+      "skillset": [
+        {
+          "group": "Radiomics",
+          "items": [
+            "radiomics feature extraction",
+            "standardized feature pipelines",
+            "DICOM",
+            "web platform"
+          ]
+        }
+      ],
+      "short": [
+        "Developed MIFE, an open web platform for standardized radiomics feature extraction (Procedia Computer Science, 2023)."
       ]
     },
     {
@@ -325,6 +549,20 @@
             "research"
           ]
         }
+      ],
+      "scene": "medical",
+      "skillset": [
+        {
+          "group": "Biomedical engineering",
+          "items": [
+            "biomedical equipment",
+            "ventilation projects",
+            "IoT-based medical solutions"
+          ]
+        }
+      ],
+      "short": [
+        "Biomedical equipment and ventilation projects; national representative, Huawei Seeds For The Future 2020."
       ]
     },
     {
@@ -341,6 +579,20 @@
             "research"
           ]
         }
+      ],
+      "scene": "car",
+      "skillset": [
+        {
+          "group": "Autonomous systems",
+          "items": [
+            "autonomous driving",
+            "space technology competitions",
+            "AutoModelCar"
+          ]
+        }
+      ],
+      "short": [
+        "Autonomous driving and space technology competitions; 1st place, AutoModelCar 2022."
       ]
     }
   ],
@@ -467,6 +719,101 @@
       "title": "National Representative, Huawei Seeds For The Future 2020",
       "org": "Huawei",
       "note": "Leader of the national team developing IoT-based medical solutions."
+    }
+  ],
+  "open_source": [
+    {
+      "title": "spherical-ray-mri-ad",
+      "org": "Tamez Research Group",
+      "text": "Registration-free spherical ray representation of brain MRI for Alzheimer's disease classification, with a local web app and CLI research toolkit that I designed. Manuscript under review.",
+      "links": [
+        {
+          "label": "Code",
+          "url": "https://github.com/Tamez-Research-Group/spherical-ray-mri-ad"
+        },
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.5281/zenodo.24490319"
+        }
+      ],
+      "image": "img/spherical-toolkit.jpg",
+      "image_alt": "Screenshot of the spherical-ray MRI research toolkit running on the MNI152 template",
+      "tag": "Medical imaging"
+    },
+    {
+      "title": "FoveatedSpectral-ViT",
+      "org": "Tamez Research Group",
+      "text": "Factorial study of spatial and spectral priors (spiral token order, learned-DCT embedding, Gaussian foveal attention bias) in compact Vision Transformers across 12 MedMNIST datasets. Manuscript under review.",
+      "links": [
+        {
+          "label": "Code",
+          "url": "https://github.com/Tamez-Research-Group/FoveatedSpectral-ViT"
+        },
+        {
+          "label": "Weights",
+          "url": "https://huggingface.co/lalodeavilaarm/spiral-vit-medmnist-ablation"
+        }
+      ],
+      "image": "img/foveated-overview.svg",
+      "image_alt": "Pipeline diagram: spiral token order, learned-DCT patch embedding and Gaussian attention bias",
+      "image_fit": "contain",
+      "tag": "Medical imaging"
+    },
+    {
+      "title": "convnext-transformer-mammo-report",
+      "org": "Tamez Research Group",
+      "text": "Generates mammography report conclusions (BI-RADS category and recommendation) from the four screening views, with a ConvNeXt image encoder and a Transformer encoder-decoder. Manuscript under review.",
+      "links": [
+        {
+          "label": "Code",
+          "url": "https://github.com/Tamez-Research-Group/convnext-transformer-mammo-report"
+        },
+        {
+          "label": "Weights",
+          "url": "https://huggingface.co/lalodeavilaarm/convnext-transformer-mammo-report"
+        }
+      ],
+      "visual": "Mammography report generation",
+      "tag": "Medical imaging"
+    },
+    {
+      "title": "wehaveadeal",
+      "org": "AILabFr8tech",
+      "text": "Open research toolkit for bilateral freight-rate negotiation, with nine reference agent architectures, a local dashboard and the data behind the tournament paper. I designed the toolkit.",
+      "links": [
+        {
+          "label": "Code",
+          "url": "https://github.com/AILabFr8tech/wehaveadeal"
+        },
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.5281/zenodo.24122037"
+        },
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2611.15838"
+        }
+      ],
+      "image": "img/wehaveadeal.jpg",
+      "image_alt": "Live dashboard of nine bilateral freight-rate negotiations",
+      "tag": "Agents"
+    },
+    {
+      "title": "voice-negotiation-agents",
+      "org": "AILabFr8tech",
+      "text": "Latency, speech recognition and turn-taking in voice agents for Spanish phone negotiation: Pipecat vs LiveKit vs GPT-Live, measured externally. I mentored the trainee who is first author.",
+      "links": [
+        {
+          "label": "Code",
+          "url": "https://github.com/AILabFr8tech/voice-negotiation-agents"
+        },
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2611.19118"
+        }
+      ],
+      "visual": "Spanish voice agents",
+      "tag": "Agents"
     }
   ],
   "projects": [
@@ -675,6 +1022,26 @@
     "location": "Nuevo León, Mexico",
     "start": "2024-11",
     "end": null,
-    "bullet": "Teach Data Engineering (BigQuery, ETL, pgvector) and Statistics for AI since Aug 2026; taught applied AI, ML, and deep learning to cohorts of fewer than 30 students (2024-2026), with a public RAG example."
-  }
+    "bullet": "Teach Data Engineering and Statistics for AI since Aug 2026 (common sense first, AI as a tool with critical thinking); taught applied AI, ML, and deep learning to cohorts of fewer than 30 students (2024-2026), with a public RAG example."
+  },
+  "thesis_committees": [
+    {
+      "title": "Predicción de Progreso de Deterioro Cognitivo Leve a Alzheimer a Partir de Resonancia Magnética",
+      "en": "Predicting progression from mild cognitive impairment to Alzheimer's disease from MRI",
+      "org": "Universidad Autónoma de Zacatecas",
+      "date": "2026-11"
+    },
+    {
+      "title": "Diagnóstico y Generación Automatizada de Reportes Clínicos de Enfermedades Torácicas Mediante Inteligencia Artificial",
+      "en": "AI-based diagnosis and automated clinical report generation for thoracic diseases",
+      "org": "Universidad de Monterrey",
+      "date": "2025-12"
+    },
+    {
+      "title": "Validación de lavado de manos mediante reconstrucción vectorial y redes neuronales convolucionales",
+      "en": "Handwashing validation using vector reconstruction and convolutional neural networks",
+      "org": "Universidad de Monterrey",
+      "date": "2025-12"
+    }
+  ]
 }
