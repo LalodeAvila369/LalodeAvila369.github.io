@@ -160,6 +160,7 @@ def build_tex(cv, key):
          r"    {\large \textbf{%s}} \\ \vspace{3pt}" % tex_escape(prof["headline"]).replace(" |", r" \,|\,"),
          r"    \small",
          r"    \href{mailto:%s}{\underline{%s}} ~|~" % (p["email"], p["email"]),
+         r"    \href{%s}{\underline{%s}} ~|~" % (p["site"], p["site"].split("//")[-1]),
          r"    \href{%s}{\underline{LinkedIn}} ~|~" % links["linkedin"],
          r"    \href{%s}{\underline{GitHub}} ~|~" % links["github"],
          r"    \href{%s}{\underline{Google Scholar}} ~|~" % links["scholar"],
@@ -407,6 +408,12 @@ def render_site(cv, pdfs):
     cv_buttons = "".join(
         f'<a class="btn ghost" href="cv/{k}.pdf">CV &middot; {html.escape(cv["profiles"][k]["label"])}</a>' for k in pdfs)
 
+    site = p["site"].rstrip("/")
+    ldjson = json.dumps({
+        "@context": "https://schema.org", "@type": "Person", "name": p["name"], "jobTitle": p["title"],
+        "url": site + "/", "image": site + "/" + p["photo"], "description": p["tagline"],
+        "sameAs": [p["links"]["linkedin"], p["links"]["github"], p["links"]["scholar"]],
+    }, ensure_ascii=False).replace("</", "<\\/")
     page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -415,6 +422,22 @@ def render_site(cv, pdfs):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(p['name'])}</title>
 <meta name="description" content="{html.escape(p['tagline'])}">
+<link rel="canonical" href="{site}/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#111615">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{html.escape(p['name'])}">
+<meta property="og:title" content="{html.escape(p['name'])}: {html.escape(p['title'])}">
+<meta property="og:description" content="{html.escape(p['tagline'])}">
+<meta property="og:url" content="{site}/">
+<meta property="og:image" content="{site}/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{html.escape(p['name'])}: {html.escape(p['title'])}">
+<meta name="twitter:description" content="{html.escape(p['tagline'])}">
+<meta name="twitter:image" content="{site}/img/og.png">
+<script type="application/ld+json">{ldjson}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
@@ -511,12 +534,16 @@ def render_site(cv, pdfs):
   </section>
 </main>
 
-<footer class="wrap foot"><span>&copy; <span id="yr"></span> {html.escape(p['name'])}</span><span class="muted">Built from <code>data/cv.json</code></span></footer>
+<footer class="wrap foot"><span>&copy; <span id="yr"></span> {html.escape(p['name'])}</span></footer>
 <script src="app.js"></script>
 </body>
 </html>
 """
     (DOCS / "index.html").write_text(page, encoding="utf8")
+    (DOCS / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f'  <url><loc>{site}/</loc></url>\n</urlset>\n', encoding="utf8")
+    (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {site}/sitemap.xml\n", encoding="utf8")
     (DOCS / "data.json").write_text(json.dumps({"repos": repos}, ensure_ascii=False), encoding="utf8")
 
 
