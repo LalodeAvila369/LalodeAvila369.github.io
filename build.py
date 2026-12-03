@@ -531,7 +531,7 @@ def render_site(cv, pdfs):
 
   <section id="contact" class="band">
     <h2>Contact</h2>
-    <p>Open to research and engineering roles in medical imaging and healthcare AI, including remote positions. <a href="mailto:{p['email']}">{p['email']}</a></p>
+    <p>Open to research and engineering roles in medical imaging and healthcare AI, including remote positions. <a href="mailto:{p['email']}">{p['email']}</a> &middot; <a href="card/">Digital contact card</a></p>
   </section>
 </main>
 
@@ -543,9 +543,275 @@ def render_site(cv, pdfs):
     (DOCS / "index.html").write_text(page, encoding="utf8")
     (DOCS / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        f'  <url><loc>{site}/</loc></url>\n</urlset>\n', encoding="utf8")
+        f'  <url><loc>{site}/</loc></url>\n  <url><loc>{site}/card/</loc></url>\n</urlset>\n', encoding="utf8")
     (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {site}/sitemap.xml\n", encoding="utf8")
     (DOCS / "data.json").write_text(json.dumps({"repos": repos}, ensure_ascii=False), encoding="utf8")
+
+
+# ───────────────────────── digital contact card (docs/card/) ─────────────────────────
+CARD_HTML = r"""<!doctype html>
+<html lang="en">
+<head>
+<script>try{var q=(location.search.match(/theme=(light|dark)/)||[])[1];var t=q||localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>%%NAME%% | Contact card</title>
+<meta name="description" content="%%TAGLINE%%">
+<link rel="canonical" href="%%SITE%%/card/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0d1312">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="%%NAME%%: %%TITLE%%">
+<meta property="og:description" content="%%TAGLINE%%">
+<meta property="og:url" content="%%SITE%%/card/">
+<meta property="og:image" content="%%SITE%%/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#0d1312;--bg2:#13221f;--card:#15201e;--card2:#1b2a27;--ink:#eef2ee;--muted:#a3b3ad;--line:#2a3a37;--accent:#5cc9bb;--accent-ink:#0b1514;--warm:#e8a33d;
+  --serif:Georgia,"Times New Roman",serif;--sans:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+:root[data-theme="light"]{--bg:#f4f2ec;--bg2:#e3efeb;--card:#ffffff;--card2:#f3f7f5;--ink:#1c2321;--muted:#56625e;--line:#dcdcd2;--accent:#0f6b63;--accent-ink:#ffffff;--warm:#b8741f}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(120% 70% at 50% -10%,var(--bg2),var(--bg) 60%);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;align-items:center;padding:max(18px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom));overflow-x:hidden}
+.blob{position:fixed;width:60vmax;height:60vmax;border-radius:50%;filter:blur(70px);opacity:.22;z-index:-1;animation:float 18s ease-in-out infinite alternate}
+.b1{background:var(--accent);top:-25vmax;left:-20vmax}.b2{background:var(--warm);bottom:-30vmax;right:-25vmax;animation-delay:-9s;opacity:.14}
+@keyframes float{to{transform:translate(6vmax,4vmax) scale(1.1)}}
+.top{width:min(100%,380px);display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:.85rem;color:var(--muted)}
+.top a{color:var(--muted);text-decoration:none}
+.scene{width:min(100%,360px);aspect-ratio:9/13.2;perspective:1300px;animation:enter 1s cubic-bezier(.2,.9,.25,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(40px) rotateX(18deg) scale(.94)}}
+.card{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1);cursor:pointer;
+  transform:rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) + var(--flip,0deg)))}
+.card.flipped{--flip:180deg}
+.face{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
+  background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);box-shadow:0 30px 60px -28px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.03) inset;
+  display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 24px 20px}
+.back{transform:rotateY(180deg);justify-content:center;gap:14px}
+.shine{position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:overlay;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.45),transparent 45%)}
+.net{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+.net line{stroke:var(--accent);stroke-opacity:.3;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.net circle{fill:var(--accent);animation:pulse 3.5s ease-in-out infinite}
+.net .sig{stroke:var(--warm);stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-opacity:1;stroke-dasharray:6 194;animation:sig 4s linear infinite}
+@keyframes pulse{50%{opacity:.25}}@keyframes sig{from{stroke-dashoffset:6}to{stroke-dashoffset:-200}}
+.kicker{position:relative;font-size:.68rem;font-weight:700;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
+.ph{position:relative;margin:18px 0 14px;width:132px;height:132px}
+.ph img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--accent);position:relative;z-index:1}
+.ph:before{content:"";position:absolute;inset:-11px;border-radius:50%;border:2px dashed var(--accent);opacity:.55;animation:spin 30s linear infinite}
+.ph:after{content:"";position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(var(--accent),transparent 65%);opacity:.28;z-index:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{position:relative;font:700 1.85rem/1.08 var(--serif);margin:0;letter-spacing:-.01em}
+.role{position:relative;margin:8px 0 0;font-size:.92rem;color:var(--muted)}
+.stmt{position:relative;margin:14px 0 0;font:italic 1rem/1.4 var(--serif);color:var(--warm);max-width:17em}
+.chips{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:auto;padding-top:14px}
+.chips span{font-size:.72rem;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent)}
+.hint{position:relative;margin-top:12px;font-size:.72rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+.qr{position:relative;width:76%;aspect-ratio:1;background:#fff;border-radius:20px;padding:14px;box-shadow:0 12px 30px -16px rgba(0,0,0,.6)}
+.qr img{width:100%;height:100%;display:block}
+.back h2{position:relative;margin:0;font:700 1.25rem/1.2 var(--serif)}
+.back p{position:relative;margin:0;font-size:.85rem;color:var(--muted)}
+.url{position:relative;font-weight:700;color:var(--accent);font-size:.95rem;letter-spacing:.02em}
+.actions{width:min(100%,360px);margin-top:20px;display:grid;gap:10px;animation:enter 1s .15s cubic-bezier(.2,.9,.25,1) both}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 14px;border-radius:15px;font:600 .95rem var(--sans);text-decoration:none;
+  color:var(--ink);background:var(--card);border:1px solid var(--line);cursor:pointer;transition:transform .15s,border-color .2s,background .2s}
+.btn:active{transform:scale(.97)}.btn:hover{border-color:var(--accent)}
+.btn svg{width:19px;height:19px;flex:none}
+.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-size:1.02rem;min-height:56px;box-shadow:0 14px 30px -14px var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cv{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;margin-top:4px;font-size:.85rem;color:var(--muted)}
+.cv a{color:var(--accent);font-weight:600;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:.88rem;transition:.3s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+a:focus-visible,button:focus-visible,.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<div class="top"><a href="../">&larr; edeavilalab.com</a><span>Contact card</span></div>
+
+<div class="scene">
+  <div class="card" id="card" tabindex="0" role="button" aria-label="Contact card. Tap to flip and show the QR code.">
+    <div class="face front">
+      %%NET%%
+      <div class="kicker">%%TITLE%% · Ph.D. candidate</div>
+      <div class="ph"><img src="../%%PHOTO%%" alt="%%PHOTO_ALT%%"></div>
+      <h1>%%NAME_HTML%%</h1>
+      <p class="role">%%TAGLINE%%</p>
+      <p class="stmt">%%STATEMENT%%</p>
+      <div class="chips">%%CHIPS%%</div>
+      <div class="hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg>Tap the card to show the QR</div>
+      <div class="shine"></div>
+    </div>
+    <div class="face back">
+      %%NET%%
+      <div class="qr"><img src="qr.svg" alt="QR code that opens %%SITE%%/card/"></div>
+      <h2>%%NAME%%</h2>
+      <p>Scan to open this card on your phone</p>
+      <div class="url">%%HOST%%/card</div>
+      <div class="shine"></div>
+    </div>
+  </div>
+</div>
+
+<div class="actions">
+  <a class="btn primary" href="%%VCF%%" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>Save contact</a>
+  <div class="grid">
+    <a class="btn" href="mailto:%%EMAIL%%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
+    <a class="btn" href="%%LINKEDIN%%" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM2.5 9h3v12h-3zM9 9h2.9v1.7c.5-.9 1.7-2 3.6-2 3.8 0 4.5 2.4 4.5 5.6V21h-3v-5.9c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1V21H9z"/></svg>LinkedIn</a>
+    <a class="btn" href="%%GITHUB%%" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.5 9.5 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+    <a class="btn" href="%%SCHOLAR%%" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.8z"/></svg>Scholar</a>
+    <a class="btn" href="../" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>Website</a>
+    <button class="btn" type="button" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button>
+  </div>
+  <div class="cv">Resume: %%CVS%%</div>
+</div>
+<div class="toast" id="toast">Link copied</div>
+
+<script>
+(function(){
+  var card=document.getElementById("card"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(location.hash==="#qr")card.classList.add("flipped");
+  function flip(){card.classList.toggle("flipped");askMotion()}
+  card.addEventListener("click",flip);
+  card.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}});
+  function tilt(x,y){ // x,y in -1..1
+    card.style.setProperty("--ry",(x*12).toFixed(2)+"deg");card.style.setProperty("--rx",(-y*10).toFixed(2)+"deg");
+    card.querySelectorAll(".shine").forEach(function(s){s.style.setProperty("--mx",(50+x*40)+"%");s.style.setProperty("--my",(35+y*40)+"%")});
+  }
+  if(!reduce){
+    card.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;var r=card.getBoundingClientRect();tilt((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1)});
+    card.addEventListener("pointerleave",function(){tilt(0,0)});
+    var t0=null;
+    function onOri(e){if(e.gamma==null)return;if(t0===null)t0=e.beta;var x=Math.max(-1,Math.min(1,e.gamma/30)),y=Math.max(-1,Math.min(1,(e.beta-t0)/30));tilt(x,y)}
+    var asked=false;
+    window.askMotion=function(){
+      if(asked)return;asked=true;
+      if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==="function"){
+        DeviceOrientationEvent.requestPermission().then(function(s){if(s==="granted")addEventListener("deviceorientation",onOri)}).catch(function(){});
+      }
+    };
+    if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission!=="function")addEventListener("deviceorientation",onOri);
+  }
+  function askMotion(){if(window.askMotion)window.askMotion()}
+  var toast=document.getElementById("toast");
+  document.getElementById("share").addEventListener("click",function(){
+    var data={title:"%%NAME_JS%%",text:"%%TITLE_JS%%",url:"%%SITE%%/card/"};
+    if(navigator.share){navigator.share(data).catch(function(){})}
+    else if(navigator.clipboard){navigator.clipboard.writeText(data.url).then(function(){toast.classList.add("on");setTimeout(function(){toast.classList.remove("on")},1800)})}
+  });
+})();
+</script>
+</body>
+</html>
+"""
+
+
+def card_net_svg(seed=7):
+    """Small animated node network for the card faces (same visual language as the profile banner)."""
+    import random
+    rnd = random.Random(seed)
+    pts = [(rnd.uniform(3, 97), rnd.uniform(3, 97)) for _ in range(60)]
+    pts = [(x, y) for x, y in pts if not (14 < x < 86 and 8 < y < 92)]
+    lines, sig = "", ""
+    for i, a in enumerate(pts):
+        near = sorted(((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2, j) for j, b in enumerate(pts) if j != i)[:2]
+        for d2, j in near:
+            if d2 > 900:
+                continue
+            b = pts[j]
+            lines += f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}"/>'
+            if (i + j) % 3 == 0:
+                sig += (f'<line class="sig" pathLength="200" x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" '
+                        f'style="animation-delay:-{rnd.uniform(0, 4):.1f}s"/>')
+    dots = "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r=".7" style="animation-delay:-{rnd.uniform(0, 3):.1f}s"/>' for x, y in pts)
+    return f'<svg class="net" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{lines}{sig}{dots}</svg>'
+
+
+def vcard(cv):
+    """vCard 3.0 (CRLF, folded lines). Contact is by e-mail only: no phone number, by design."""
+    p = cv["profile"]
+    first, last = "Eduardo", p["name"].replace("Eduardo ", "", 1)
+    lines = ["BEGIN:VCARD", "VERSION:3.0", f"N:{last};{first};;;", f"FN:{p['name']}", f"TITLE:{p['title']}",
+             f"EMAIL;TYPE=INTERNET,PREF:{p['email']}", f"URL:{p['site']}",
+             f"item1.URL:{p['links']['linkedin']}", "item1.X-ABLabel:LinkedIn",
+             f"item2.URL:{p['links']['github']}", "item2.X-ABLabel:GitHub",
+             f"item3.URL:{p['links']['scholar']}", "item3.X-ABLabel:Google Scholar",
+             "NOTE:" + (p["tagline"] + " " + p.get("statement", "")).replace(",", "\\,").replace(";", "\\;")]
+    try:
+        import base64
+        import io
+        from PIL import Image
+        im = Image.open(DOCS / p["photo"]).convert("RGB").crop((130, 0, 690, 560)).resize((300, 300))
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=82)
+        lines.append("PHOTO;ENCODING=b;TYPE=JPEG:" + base64.b64encode(buf.getvalue()).decode())
+    except ImportError:
+        return None  # keep the committed file (it has the photo)
+    lines.append("END:VCARD")
+    out = []
+    for ln in lines:
+        while len(ln.encode("utf8")) > 75:
+            out.append(ln[:74])
+            ln = " " + ln[74:]
+        out.append(ln)
+    return "\r\n".join(out) + "\r\n"
+
+
+def qr_assets(url, folder):
+    """QR as SVG (shown on the card back) and a 1200 px PNG for printing. Needs the `qrcode` package; skipped otherwise."""
+    try:
+        import qrcode
+    except ImportError:
+        return False
+    q = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=4)
+    q.add_data(url)
+    q.make(fit=True)
+    m = q.get_matrix()
+    n = len(m)
+    d = "".join(f"M{x},{y}h1v1h-1z" for y, row in enumerate(m) for x, v in enumerate(row) if v)
+    (folder / "qr.svg").write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {n} {n}" shape-rendering="crispEdges">'
+        f'<rect width="{n}" height="{n}" fill="#fff"/><path d="{d}" fill="#0d1312"/></svg>\n', encoding="utf8")
+    try:
+        img = q.make_image(fill_color="#0d1312", back_color="white")
+        img = img.resize((1200, 1200)) if hasattr(img, "resize") else img
+        img.save(folder / "qr.png")
+    except Exception:
+        pass
+    return True
+
+
+def render_card(cv):
+    p = cv["profile"]
+    site = p["site"].rstrip("/")
+    folder = DOCS / "card"
+    folder.mkdir(parents=True, exist_ok=True)
+    vcf_name = "eduardo-de-avila-armenta.vcf"
+    v = vcard(cv)
+    if v:
+        (folder / vcf_name).write_bytes(v.encode("utf8"))
+    qr_assets(site + "/card/", folder)
+    name_parts = p["name"].split(" ")
+    name_html = html.escape(" ".join(name_parts[:2])) + "<br>" + html.escape(" ".join(name_parts[2:]))
+    chips = "".join(f"<span>{html.escape(c)}</span>" for c in ("Medical imaging", "Multi-agent AI", "Research to production"))
+    cvs = " &middot; ".join(f'<a href="../cv/{k}.pdf">{html.escape(lbl)}</a>'
+                            for k, lbl in (("imaging", "Imaging"), ("genai", "GenAI & agents"), ("datasci", "Data science")))
+    js = lambda s: s.replace("\\", "\\\\").replace('"', '\\"')
+    rep = {
+        "%%NAME_HTML%%": name_html, "%%NAME_JS%%": js(p["name"]), "%%TITLE_JS%%": js(p["title"]),
+        "%%NAME%%": html.escape(p["name"]), "%%TITLE%%": html.escape(p["title"]), "%%TAGLINE%%": html.escape(p["tagline"]),
+        "%%STATEMENT%%": html.escape(p.get("statement", "")), "%%SITE%%": site, "%%HOST%%": site.split("//")[-1],
+        "%%PHOTO%%": p["photo"], "%%PHOTO_ALT%%": html.escape(p.get("photo_alt", "")), "%%EMAIL%%": p["email"],
+        "%%LINKEDIN%%": p["links"]["linkedin"], "%%GITHUB%%": p["links"]["github"], "%%SCHOLAR%%": p["links"]["scholar"],
+        "%%VCF%%": vcf_name, "%%CHIPS%%": chips, "%%CVS%%": cvs, "%%NET%%": card_net_svg(),
+    }
+    page = CARD_HTML
+    for k, val in rep.items():
+        page = page.replace(k, val)
+    assert "%%" not in page
+    (folder / "index.html").write_text(page, encoding="utf8")
 
 
 def main():
@@ -567,6 +833,7 @@ def main():
         shutil.copy(pdf, DOCS / "cv" / f"{key}.pdf")
         pdfs[key] = DOCS / "cv" / f"{key}.pdf"
     render_site(cv, pdfs)
+    render_card(cv)
     print("site written to", DOCS / "index.html")
 
 
