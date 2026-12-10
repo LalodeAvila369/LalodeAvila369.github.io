@@ -480,7 +480,7 @@
       "end": "2024-12",
       "bullets": [
         {
-          "text": "Developed ultrasound bone-surface segmentation (local-phase and rigid-object filtering) and 3D visualization of femoral head surfaces for hip arthroscopy, evaluated with surface-error and Dice/IoU metrics on healthy-volunteer data and in a simulated environment; used DICOM data; two peer-reviewed papers (ARTIIS 2024, Mexican Conference on Pattern Recognition 2024).",
+          "text": "Master's thesis project, 3rd National Place in the Concurso Nacional de Tesis de Posgrado 2026 (Guadalajara International Book Fair, FIL): developed ultrasound bone-surface segmentation (local-phase and rigid-object filtering) and 3D visualization of femoral head surfaces for hip arthroscopy, evaluated with surface-error and Dice/IoU metrics on healthy-volunteer data and in a simulated environment; used DICOM data; two peer-reviewed papers (ARTIIS 2024, Mexican Conference on Pattern Recognition 2024).",
           "tags": [
             "imaging",
             "research"
@@ -502,7 +502,7 @@
         }
       ],
       "short": [
-        "Ultrasound bone-surface segmentation and 3D visualization for hip arthroscopy; two peer-reviewed papers."
+        "Master's thesis project (3rd National Place, Concurso Nacional de Tesis de Posgrado 2026, Guadalajara International Book Fair): ultrasound bone-surface segmentation and 3D visualization for hip arthroscopy; two peer-reviewed papers."
       ]
     },
     {
@@ -753,7 +753,19 @@
       "url": "https://coursera.org/verify/9Q2VM5ZXDU3Q"
     }
   ],
+  "news": [
+    {
+      "year": 2026,
+      "text": "Guadalajara International Book Fair (FIL 2026): 3rd National Place, Master's Thesis category, in the Concurso Nacional de Tesis de Posgrado 2026 (Universidad de Guadalajara), presented at Foro Ciencia UDG 2026, for my thesis on ultrasound-based femoral head segmentation for hip arthroscopy guidance.",
+      "link": "#awards"
+    }
+  ],
   "awards": [
+    {
+      "title": "3rd National Place, Master's Thesis category, Concurso Nacional de Tesis de Posgrado 2026, Guadalajara International Book Fair (FIL)",
+      "org": "Universidad de Guadalajara",
+      "note": "Presented at the Guadalajara International Book Fair (FIL), the most important event of its kind in Latin America, during Foro Ciencia UDG 2026: \"Inteligencia Artificial y el Futuro Colectivo\". National Graduate Thesis Competition 2026, theme: Artificial Intelligence in Science: Dissemination of Academic Excellence in Mexico's Public State Universities. Thesis: \"Ultrasound-Based Femoral Head Surface Segmentation for Hip Joint Arthroscopy Guidance: Integrating Local Phase Features, Morphometric Analysis and Object Filtering\" (M.Sc. in Information Processing Sciences, Universidad Autónoma de Zacatecas; advisor: Dr. José M. Celaya Padilla), developed during the research stay at the Adamson Lab, Dalhousie University (Prof. Robert Adamson)."
+    },
     {
       "title": "2022 State Youth Award in Science and Technology",
       "org": "Government of Zacatecas",
@@ -922,6 +934,20 @@
         "agents"
       ]
     }
+  ],
+  "honors": [
+    {"year": 2026, "rank": "3rd", "level": "National", "title": "Concurso Nacional de Tesis de Posgrado 2026", "event": "Guadalajara International Book Fair (FIL)"},
+    {"year": 2018, "rank": "1st", "level": "National", "title": "Misiones Espaciales México", "event": "Mexican Space Agency"},
+    {"year": 2018, "rank": "1st", "level": "State", "title": "InnovaHack 2018", "event": "Agrotechnology vertical, COZCyT"},
+    {"year": 2018, "rank": "1st", "level": "State", "title": "Hackaton Zacatecas 2018", "event": "State Ministry of Economy"},
+    {"year": 2019, "rank": "3rd", "level": "National", "title": "AutoModelCar", "event": "Talent Land 2019"},
+    {"year": 2020, "rank": "*", "level": "International", "title": "Huawei Seeds For The Future", "event": "Mexico's international representative; national spokesperson"},
+    {"year": 2021, "rank": "3rd", "level": "National", "title": "AutoModelCar", "event": "Torneo Mexicano de Robótica 2021"},
+    {"year": 2022, "rank": "1st", "level": "National", "title": "AutoModelCar", "event": "Torneo Mexicano de Robótica 2022"},
+    {"year": 2022, "rank": "2nd", "level": "National", "title": "ActInSpace 2022", "event": "International aerospace innovation competition"},
+    {"year": 2022, "rank": "*", "level": "State", "title": "Youth Award in Science and Technology", "event": "Government of Zacatecas"},
+    {"year": 2024, "rank": "*", "level": "Municipal", "title": "Youth Award", "event": "City Council of Guadalupe, Zacatecas"},
+    {"year": null, "rank": "*", "level": "University", "title": "Best Thesis in Engineering", "event": "Universidad Autónoma de Zacatecas"}
   ],
   "publications": [
     {

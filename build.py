@@ -329,6 +329,14 @@ def render_site(cv, pdfs):
     def linked(text, url):
         return f'<a href="{html.escape(url)}" rel="noopener">{html.escape(text)}</a>' if url else html.escape(text)
 
+    # recent highlights (cv["news"], newest first); the section disappears when the list is empty
+    news_items = "".join(
+        f'<li><span class="nyear">{n["year"]}</span><p>{html.escape(n["text"])}'
+        + (f' <a href="{html.escape(n["link"])}">More</a>' if n.get("link") else "") + "</p></li>"
+        for n in sorted(cv.get("news", []), key=lambda n: -n["year"])[:3])
+    news = (f'<section class="news" aria-label="Recent"><h2>Recent</h2><ul>{news_items}</ul></section>'
+            if news_items else "")
+
     courses = "".join(
         f'<li>{linked(c["title"], c.get("url", ""))} <span class="org">{html.escape(c["org"])} &middot; {fmt_date(c["date"])}</span></li>'
         for c in cv["courses"])
@@ -467,6 +475,8 @@ def render_site(cv, pdfs):
     </div>
     {photo}
   </section>
+
+  {news}
 
   <section class="band" aria-label="Research interests">
     <h2>Research interests</h2>
