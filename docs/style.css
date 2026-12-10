@@ -363,3 +363,32 @@ dialog.skdlg::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
 .news p{margin:0;font-size:.95rem}
 .news a{white-space:nowrap}
 @media (max-width:560px){.news li{grid-template-columns:1fr;gap:4px}}
+
+/* awards wall (cv.json "honors"): medal tiles in the site palette */
+.medals{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.mt{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:start;padding:16px 16px 14px 10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  transition:transform .2s,border-color .2s,box-shadow .2s}
+.mt:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 12px 26px -18px var(--accent)}
+.mt-l{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.medal{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;font:700 1.1rem/1 var(--serif);color:#2a2110;
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.45),0 4px 12px -6px rgba(0,0,0,.5)}
+.medal.r1{background:linear-gradient(135deg,#f6d77b,#c9962b)}
+.medal.r2{background:linear-gradient(135deg,#eef1f3,#98a5b2)}
+.medal.r3{background:linear-gradient(135deg,#ecb48a,#a8683a)}
+.medal.rs{background:linear-gradient(135deg,#a6e6dc,#2f9a8c);font-size:1.35rem;color:#0b1514}
+.lvl{font-size:.6rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);line-height:1.1;margin-top:2px}
+.mt .yr{font-size:.82rem;font-weight:600;color:var(--muted);line-height:1}
+.mt-r{display:flex;flex-direction:column;gap:4px;padding-top:2px}
+.mt-r strong{font-family:var(--serif);font-size:1.02rem;line-height:1.22}
+.mt-r span{font-size:.84rem;color:var(--muted);line-height:1.35}
+.mt.sum{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:18px 22px;background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.mt.sum strong{font:700 2.6rem/1 var(--serif)}
+.mt.sum span{font-size:.92rem}.mt.sum .yr{color:var(--accent-ink);opacity:.85;font-weight:400}
+.js .reveal .mt{opacity:0;transform:translateY(10px)}
+.js .reveal.in .mt{animation:mtin .5s cubic-bezier(.2,1.1,.4,1) both;animation-delay:calc(var(--i) * 45ms)}
+@keyframes mtin{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.award-notes{margin-top:18px}
+.award-notes summary{cursor:pointer;font-weight:600;color:var(--accent);width:max-content}
+.award-notes ul{margin-top:12px}
+@media (max-width:560px){.medals{grid-template-columns:1fr;gap:10px}.mt{grid-template-columns:84px 1fr}}
+@media (prefers-reduced-motion:reduce){.js .reveal .mt,.js .reveal.in .mt{opacity:1;transform:none;animation:none}.mt{transition:none}}

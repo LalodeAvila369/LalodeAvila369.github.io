@@ -326,6 +326,21 @@ def render_site(cv, pdfs):
     awards = "".join(
         f'<li><strong>{html.escape(a["title"])}</strong> <span class="org">{html.escape(a["org"])}</span>'
         + (f'<br><span class="note">{html.escape(a["note"])}</span>' if a["note"] else "") + "</li>" for a in cv["awards"])
+    # awards wall: same data as the GitHub profile (cv["honors"]); international first, then by year
+    hs = sorted(cv.get("honors", []), key=lambda h: (h["level"] != "International", h["year"] is None, h["year"] or 0))
+    rank_cls = {"1st": "r1", "2nd": "r2", "3rd": "r3", "*": "rs"}
+    tiles = "".join(
+        f'<li class="mt" style="--i:{i}"><div class="mt-l"><span class="medal {rank_cls[h["rank"]]}" aria-label="{html.escape(h["rank"] if h["rank"] != "*" else "Distinction")}">'
+        f'{"&#9733;" if h["rank"] == "*" else html.escape(h["rank"])}</span>'
+        f'<span class="lvl">{html.escape(h["level"])}</span><span class="yr">{h["year"] or "UAZ"}</span></div>'
+        f'<div class="mt-r"><strong>{html.escape(h["title"])}</strong><span>{html.escape(h["event"])}</span></div></li>'
+        for i, h in enumerate(hs))
+    if hs:
+        yrs = [h["year"] for h in hs if h["year"]]
+        tiles += (f'<li class="mt sum" style="--i:{len(hs)}"><strong>{len(hs)}</strong>'
+                  f'<span>awards and distinctions</span><span class="yr">{min(yrs)} to {max(yrs)}</span></li>')
+    medals = f'<ul class="medals">{tiles}</ul>' if hs else ""
+
     def linked(text, url):
         return f'<a href="{html.escape(url)}" rel="noopener">{html.escape(text)}</a>' if url else html.escape(text)
 
@@ -530,7 +545,8 @@ def render_site(cv, pdfs):
 
   <section id="awards">
     <h2>Awards</h2>
-    <ul class="plain">{awards}</ul>
+    {medals}
+    <details class="award-notes"{"" if medals else " open"}><summary>Award details</summary><ul class="plain">{awards}</ul></details>
   </section>
 
   <section id="thesis">
