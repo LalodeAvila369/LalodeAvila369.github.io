@@ -755,9 +755,67 @@
   ],
   "news": [
     {
-      "year": 2026,
-      "text": "Guadalajara International Book Fair (FIL), December 3, 2026: 3rd National Place, Master's Thesis category, in the Concurso Nacional de Tesis de Posgrado 2026 (Universidad de Guadalajara), presented at Foro Ciencia UDG 2026, for my thesis on ultrasound-based femoral head segmentation for hip arthroscopy guidance.",
-      "link": "#awards"
+      "date": "2026-12",
+      "tag": "Award",
+      "title": "3rd National Place at the Guadalajara International Book Fair (FIL)",
+      "text": "Concurso Nacional de Tesis de Posgrado 2026, Master's Thesis category (Universidad de Guadalajara), presented on December 3 at Foro Ciencia UDG 2026, for my thesis on ultrasound-based femoral head segmentation for hip arthroscopy guidance.",
+      "links": [
+        {
+          "label": "Awards",
+          "url": "#awards"
+        }
+      ]
+    },
+    {
+      "date": "2026-11",
+      "tag": "Papers",
+      "title": "Two preprints from the AI Lab at Freight Technologies",
+      "text": "First author of a tournament of nine negotiation architectures (rule-based, search, optimization, learned, LLM) under scarcity, and second author of a comparison of Spanish phone voice agents, mentoring its first author.",
+      "links": [
+        {
+          "label": "arXiv:2611.15838",
+          "url": "https://arxiv.org/abs/2611.15838"
+        },
+        {
+          "label": "arXiv:2611.19118",
+          "url": "https://arxiv.org/abs/2611.19118"
+        }
+      ]
+    },
+    {
+      "date": "2026-11",
+      "tag": "Paper",
+      "title": "TARTE vs. classical ML for Alzheimer classification, MICAI 2026",
+      "text": "Supervising instructor: classical ensembles against the TARTE tabular foundation model for AD, MCI and normal cognition on ADNI/TADPOLE. Presented at the MICAI 2026 Posters Track and published in Advances in Soft Computing (Springer, CCIS).",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/978-3-032-44185-0_15"
+        }
+      ]
+    },
+    {
+      "date": "2026-11",
+      "tag": "Open source",
+      "title": "We Have a Deal: open toolkit for negotiation agents",
+      "text": "Open research toolkit for bilateral freight-rate negotiation, with nine reference agent architectures, a local dashboard and the data behind the tournament paper. I designed the toolkit.",
+      "links": [
+        {
+          "label": "Code",
+          "url": "https://github.com/AILabFr8tech/wehaveadeal"
+        },
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.5281/zenodo.24122037"
+        }
+      ]
+    },
+    {
+      "date": "2026-08",
+      "tag": "Teaching",
+      "title": "Adjunct Professor at Tecnológico de Monterrey",
+      "text": "Teaching Data Engineering and Statistics for AI: common sense first, AI as a tool with critical thinking, and no black boxes.",
+      "links": []
     }
   ],
   "awards": [

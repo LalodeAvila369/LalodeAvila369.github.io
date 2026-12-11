@@ -44,6 +44,43 @@
     window.addEventListener("resize", function () { if (window.innerWidth > 700) setMenu(false); });
   }
 
+  // recent highlights carousel: swipe or arrows; slow autoplay that stops on hover, focus, touch or reduced motion
+  var nt = document.getElementById("newsTrack");
+  if (nt) {
+    // 3-month window (this month and the two before), so items expire even if the site is not rebuilt
+    var now = new Date(), keep = function (ym) { return (now.getFullYear() - +ym.slice(0, 4)) * 12 + now.getMonth() + 1 - +ym.slice(5, 7) <= 2; };
+    var allDots = document.querySelectorAll(".ndot");
+    nt.querySelectorAll(".nc").forEach(function (c, i) { if (!keep(c.dataset.date)) { c.remove(); if (allDots[i]) allDots[i].remove(); } });
+    if (!nt.querySelector(".nc")) { nt.closest("section").remove(); nt = null; }
+  }
+  if (nt) {
+    var cards = nt.querySelectorAll(".nc"), dots = document.querySelectorAll(".ndot"), cur = 0, timer = null, manual = false;
+    dots.forEach(function (b, i) { b.dataset.i = i; });
+    if (cards.length < 2) document.querySelectorAll(".news-nav, .news-dots").forEach(function (e) { e.style.display = "none"; });
+    var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var go = function (i) {
+      cur = (i + cards.length) % cards.length;
+      nt.scrollTo({ left: cards[cur].offsetLeft - nt.offsetLeft, behavior: still ? "auto" : "smooth" });
+    };
+    var mark = function () {
+      var best = 0, d = Infinity;
+      cards.forEach(function (c, i) { var x = Math.abs(c.offsetLeft - nt.offsetLeft - nt.scrollLeft); if (x < d) { d = x; best = i; } });
+      cur = best;
+      dots.forEach(function (b, i) { b.classList.toggle("on", i === best); b.setAttribute("aria-selected", String(i === best)); });
+    };
+    var stop = function () { if (timer) { clearInterval(timer); timer = null; } };
+    var take = function () { manual = true; stop(); };
+    var play = function () { if (!still && !manual && cards.length > 1 && !timer) timer = setInterval(function () { go(cur + 1); }, 7000); };
+    nt.addEventListener("scroll", function () { requestAnimationFrame(mark); }, { passive: true });
+    document.querySelectorAll(".nbtn").forEach(function (b) { b.addEventListener("click", function () { take(); go(cur + Number(b.dataset.dir)); }); });
+    dots.forEach(function (b) { b.addEventListener("click", function () { take(); go(Number(b.dataset.i)); }); });
+    nt.addEventListener("keydown", function (e) { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); take(); go(cur + (e.key === "ArrowRight" ? 1 : -1)); } });
+    nt.addEventListener("mouseenter", stop);
+    ["focusin", "touchstart", "pointerdown"].forEach(function (ev) { nt.addEventListener(ev, take, { passive: true }); });
+    nt.addEventListener("mouseleave", play);
+    mark(); play();
+  }
+
   // reveal on scroll
   var rv = document.querySelectorAll("section:not(.hero), .card.media");
   if ("IntersectionObserver" in window) {

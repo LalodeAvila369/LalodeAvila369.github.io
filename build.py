@@ -344,13 +344,29 @@ def render_site(cv, pdfs):
     def linked(text, url):
         return f'<a href="{html.escape(url)}" rel="noopener">{html.escape(text)}</a>' if url else html.escape(text)
 
-    # recent highlights (cv["news"], newest first); the section disappears when the list is empty
-    news_items = "".join(
-        f'<li><span class="nyear">{n["year"]}</span><p>{html.escape(n["text"])}'
-        + (f' <a href="{html.escape(n["link"])}">More</a>' if n.get("link") else "") + "</p></li>"
-        for n in sorted(cv.get("news", []), key=lambda n: -n["year"])[:3])
-    news = (f'<section class="news" aria-label="Recent"><h2>Recent</h2><ul>{news_items}</ul></section>'
-            if news_items else "")
+    # recent highlights carousel (cv["news"], newest first). Only a 3-month window is shown: this month and the two
+    # before it. app.js applies the same window in the browser, so old items disappear even without a rebuild.
+    # The section disappears when nothing is left.
+    def news_card(i, n):
+        links = "".join(f'<a href="{html.escape(l["url"])}"' + ("" if l["url"].startswith("#") else ' rel="noopener"')
+                        + f'>{html.escape(l["label"])}</a>' for l in n.get("links", []))
+        return (f'<li class="nc" id="news-{i}" data-date="{n["date"]}" aria-roledescription="slide" aria-label="{i + 1} of {{total}}">'
+                f'<div class="nc-top"><span class="ndate">{fmt_date(n["date"])}</span><span class="ntag">{html.escape(n["tag"])}</span></div>'
+                f'<h3>{html.escape(n["title"])}</h3><p>{html.escape(n["text"])}</p>'
+                + (f'<div class="nlinks">{links}</div>' if links else "") + "</li>")
+    import datetime
+    today = datetime.date.today()
+    in_window = lambda ym: (today.year - int(ym[:4])) * 12 + today.month - int(ym[5:7]) <= 2
+    news_list = sorted((n for n in cv.get("news", []) if in_window(n["date"])), key=lambda n: n["date"], reverse=True)
+    news_items = "".join(news_card(i, n) for i, n in enumerate(news_list)).replace("{total}", str(len(news_list)))
+    news = (f'<section class="news" aria-roledescription="carousel" aria-label="Recent">'
+            f'<div class="news-head"><h2>Recent</h2><div class="news-nav">'
+            f'<button type="button" class="nbtn" data-dir="-1" aria-label="Previous">&#8249;</button>'
+            f'<button type="button" class="nbtn" data-dir="1" aria-label="Next">&#8250;</button></div></div>'
+            f'<ul class="news-track" id="newsTrack" tabindex="0">{news_items}</ul>'
+            f'<div class="news-dots" role="tablist">'
+            + "".join(f'<button type="button" class="ndot" aria-label="Go to {i + 1}" data-i="{i}"></button>' for i in range(len(news_list)))
+            + "</div></section>") if news_items else ""
 
     courses = "".join(
         f'<li>{linked(c["title"], c.get("url", ""))} <span class="org">{html.escape(c["org"])} &middot; {fmt_date(c["date"])}</span></li>'
