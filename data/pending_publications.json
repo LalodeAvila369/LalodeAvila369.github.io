@@ -1,0 +1,66 @@
+[
+ {
+  "doi": "10.5281/zenodo.24484153",
+  "title": "ConvNeXt-Transformer conclusion generation from mammography",
+  "authors": "Beatriz A Bosques-Palomo, Eduardo de Ávila-Armenta, Gerardo Alejandro Fumagal-González, Mario A. Monsivais-Molina, Jorge Alberto Garza-Abdala, Sadam Hussain, Daniel Vela Jarquin, Servando Cardona‐Huerta, et al.",
+  "year": 2026,
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "source": "openalex"
+ },
+ {
+  "doi": "10.5281/zenodo.24211549",
+  "title": "Voice Negotiation Agents: Pipecat, LiveKit and GPT-Live negotiating freight rates in Spanish",
+  "authors": "Jovan Popoca Moran, Eduardo de Ávila-Armenta, Raul Alejandro Aquino-Ibarra, Jorge Octavio Nicolás-Díaz, Umberto León-Domínguez",
+  "year": 2026,
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "source": "openalex"
+ },
+ {
+  "doi": "10.5281/zenodo.24122037",
+  "title": "We Have a Deal: a research toolkit for bilateral negotiation",
+  "authors": "Eduardo de Ávila-Armenta, Raul Alejandro Aquino-Ibarra, Jorge Octavio Nicolás-Díaz, Umberto León-Domínguez",
+  "year": 2026,
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "source": "openalex"
+ },
+ {
+  "doi": "10.1007/978-3-032-44185-0_15",
+  "title": "Evaluating the TARTE Tabular Transformer Against Classical Machine Learning for Alzheimer Classification: A Comparative Evaluation of Classical Ensembles and Deep Tabular Transformers",
+  "authors": "Francisco Javier Flores Padilla, Octavio Muñoz Hernández, Alan Baruch Hernández Rentería, Carlos Alberto Guzmán Montes, Eduardo de Ávila-Armenta",
+  "year": 2026,
+  "venue": "Communications in computer and information science",
+  "source": "openalex"
+ },
+ {
+  "doi": "10.1080/21681163.2026.2724066",
+  "title": "Ablation study of RGB encoding strategies for diffusion-based dual-view mammogram synthesis",
+  "authors": "Jorge Alberto Garza-Abdala, Gerardo Alejandro Fumagal-González, Daly Avendaño, Servando Cardona, Sadam Hussain, Eduardo de Ávila-Armenta, Jasiel Toscano, Diana Sofia Milagros Rosales Gurmendi, et al.",
+  "year": 2026,
+  "venue": "Computer Methods in Biomechanics and Biomedical Engineering Imaging & Visualization",
+  "source": "openalex"
+ },
+ {
+  "doi": "10.1109/cbms69103.2026.00144",
+  "title": "A Multiscale Framework for Functional Connectivity in Schizophrenia: Familial Validation and Phenotypic Stratification",
+  "authors": "Diana Sofia Milagros Rosales Gurmendi, Eduardo de Ávila-Armenta, Jorge Alberto Garza-Abdala, Daniel Lozano-Gutiérrez, Juan Salvador Toledo-Rios, Gerardo Alejandro Fumagal-González, José G. Tamez‐Peña",
+  "year": 2026,
+  "venue": "Proceedings - IEEE Symposium on Computer-Based Medical Systems",
+  "source": "openalex"
+ },
+ {
+  "doi": "",
+  "title": "Scale Self-Driving Lane Line Tracking Algorithm: a Hybrid Approach",
+  "authors": "Javier Pérez, Eduardo de Ávila-Armenta, José María Celaya Padilla, Hamurabi Gamboa-Rosales, Huizilopoztli Luna-García, Jorge Issac Galván Tejada, Carlos Eric Galván Tejada",
+  "year": 2021,
+  "venue": "",
+  "source": "openalex"
+ },
+ {
+  "doi": "10.1007/978-3-030-30648-9_120",
+  "title": "Implementation of Novel Technologies and CAD Software to the Improve and Reduce of Costs in Orthotics Adaptation",
+  "authors": "Isaac F. Nava-Vázquez, Eduardo de Ávila-Armenta, Lorena Espinoza-Bermúdez, Estefani Esquivel-Cordero, Viviana Chora-López, Jorge Isaac Galván-Tejada, Carlos E. Galván-Tejada, Hamurabi Gamboa-Rosales",
+  "year": 2019,
+  "venue": "World Congress on Medical Physics and Biomedical Engineering, September 7 - 12, 2009, Munich, Germany",
+  "source": "openalex"
+ }
+]
