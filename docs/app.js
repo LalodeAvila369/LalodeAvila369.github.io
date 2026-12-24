@@ -130,11 +130,11 @@
   function setMode(m, save) {
     document.body.classList.toggle("mode-short", m === "short");
     segBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-mode") === m)); });
-    if (save) { try { localStorage.setItem("cvmode", m); } catch (e) {} }
+    if (save) { try { localStorage.setItem("cvview", m); } catch (e) {} }
     window.dispatchEvent(new Event("resize"));
   }
   segBtns.forEach(function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-mode"), true); }); });
-  try { var saved = localStorage.getItem("cvmode"); if (saved === "short" || saved === "full") setMode(saved, false); } catch (e) {}
+  try { var saved = localStorage.getItem("cvview"); if (saved === "short" || saved === "full") setMode(saved, false); } catch (e) {}
 
   // radial CV download menu
   var menu = document.getElementById("dlmenu");

@@ -413,7 +413,7 @@ def render_site(cv, pdfs):
                    '<div class="m-core"><span>Skills</span></div>' + "".join(branches) + '</div>'
                    '<p class="muted m-hint">Click a branch to open it.</p>')
     theses = "".join(
-        f'<li><strong>{html.escape(t["title"])}</strong><br><span class="note">{html.escape(t["en"])}</span><br>'
+        f'<li><strong>{html.escape(t["en"])}</strong><br><span class="note" lang="es">Original title (Spanish): {html.escape(t["title"])}</span><br>'
         f'<span class="org">{html.escape(t["org"])} &middot; {fmt_date(t["date"])}</span></li>'
         for t in cv.get("thesis_committees", []))
     keys = [k for k in ("imaging", "genai", "datasci") if k in pdfs or k in cv["profiles"]]
@@ -434,11 +434,11 @@ def render_site(cv, pdfs):
         tx, ty = pt(am, FR * 0.62)
         tsp = "".join(f'<tspan x="{tx:.1f}" dy="{"-0.5em" if i == 0 else "1.2em"}">{html.escape(t)}</tspan>' for i, t in enumerate(parts) if t)
         sectors.append(
-            f'<a href="cv/{k}.pdf" download class="dlsec" style="--i:{n}" aria-label="Download CV: {html.escape(lab)}">'
+            f'<a href="cv/{k}.pdf" download class="dlsec" style="--i:{n}" aria-label="Download resume: {html.escape(lab)}">'
             f'<path d="M0 {CY} L{x0:.1f} {y0:.1f} A{FR} {FR} 0 0 1 {x1:.1f} {y1:.1f} Z" fill="url(#dlg)"/>'
             f'<text x="{tx:.1f}" y="{ty:.1f}" text-anchor="middle" dominant-baseline="middle">{tsp}</text></a>')
     dl_menu = ('<div class="dlmenu" id="dlmenu"><button class="btn dl" type="button" aria-expanded="false" aria-haspopup="true" '
-               'aria-controls="dlmenu-opts">Download CV</button>'
+               'aria-controls="dlmenu-opts">Download resume (PDF)</button>'
                f'<svg id="dlmenu-opts" class="dlfan" viewBox="0 0 {FR + 6} {2 * CY}" role="menu" aria-label="Choose a CV">'
                f'<defs><radialGradient id="dlg" gradientUnits="userSpaceOnUse" cx="0" cy="{CY}" r="{FR}">'
                '<stop offset="0" stop-color="var(--accent)" stop-opacity="0"/><stop offset=".2" stop-color="var(--accent)" stop-opacity=".05"/>'
@@ -482,7 +482,7 @@ def render_site(cv, pdfs):
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="mode-short">
 <header class="nav"><div class="wrap nav-in">
   <a class="brand" href="#top">{html.escape(p['short_name'])}</a>
   <nav id="mainnav"><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
@@ -519,8 +519,8 @@ def render_site(cv, pdfs):
       <h2>Experience</h2>
       <div class="modebar">
         <div class="seg" role="group" aria-label="Level of detail">
-          <button type="button" data-mode="full" aria-pressed="true">Full description</button>
-          <button type="button" data-mode="short" aria-pressed="false">Short version</button>
+          <button type="button" data-mode="short" aria-pressed="true">Resume (short)</button>
+          <button type="button" data-mode="full" aria-pressed="false">Full CV (detailed)</button>
         </div>
         {dl_menu}
       </div>
@@ -567,7 +567,7 @@ def render_site(cv, pdfs):
 
   <section id="thesis">
     <h2>Thesis committees</h2>
-    <p class="muted">Thesis committee member (sinodal).</p>
+    <p class="muted">Thesis committee member.</p>
     <ul class="plain">{theses}</ul>
   </section>
 
